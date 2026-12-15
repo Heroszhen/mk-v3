@@ -8,6 +8,4 @@ import { Nav } from './shared/nav/nav';
   styleUrl: './app.scss',
   templateUrl: './app.html',
 })
-export class App {
-
-}
+export class App {}

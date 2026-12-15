@@ -1,6 +1,13 @@
 {
   "printWidth": 100,
   "singleQuote": true,
+  "tabWidth": 2,
+  "bracketSameLine": true,
+  "bracketSpacing": true,
+  "plugins": [
+    "prettier-plugin-tailwindcss"
+  ],
+  "tailwindStylesheet": "./src/tailwind.css",
   "overrides": [
     {
       "files": "*.html",

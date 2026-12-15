@@ -7,5 +7,5 @@ import { Component, input } from '@angular/core';
   templateUrl: './blob-banner.html',
 })
 export class BlobBanner {
-  height = input<number>(260);
+  protected readonly height = input<number>(260);
 }
