@@ -1,8 +1,10 @@
 import { Service } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
 import { Article } from '../models/blog';
+import { Video } from '../models/actress';
 
 @Service()
 export class StoreService {
-  readonly lastBloglogArticles$ = new BehaviorSubject<Article[]>([]);
+  readonly lastBlogArticles$ = new BehaviorSubject<Article[]>([]);
+  readonly lastVideos$ = new BehaviorSubject<Video[]>([]);
 }

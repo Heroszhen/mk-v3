@@ -6,6 +6,9 @@ import { map } from 'rxjs';
 import { Article, CollectionResponse } from '../../models/blog';
 import { DatePipe } from '@angular/common';
 import { StoreService } from '../../services/store.service';
+import { ActressService } from '../../services/actress.service';
+import { Video } from '../../models/actress';
+import { environment } from '../../../environments/environment';
 
 @Component({
   imports: [BlobBanner, RouterLink, DatePipe],
@@ -15,12 +18,18 @@ import { StoreService } from '../../services/store.service';
 })
 export class Home implements OnInit {
   protected readonly articles = signal<Article[]>([]);
+  protected readonly videos = signal<Video[]>([]);
+  protected readonly s3EndPoint = `${environment.s3Url}/${environment.s3Root}/`;
   private readonly blogService = inject(BlogService);
   private readonly storeService = inject(StoreService);
+  private readonly actressService = inject(ActressService);
 
   ngOnInit() {
-    this.articles.set(this.storeService.lastBloglogArticles$.getValue());
+    this.articles.set(this.storeService.lastBlogArticles$.getValue());
     if (this.articles().length === 0) this.getLastFourArticles();
+
+    this.videos.set(this.storeService.lastVideos$.getValue());
+    if (this.videos().length === 0) this.getLastVideos();
   }
 
   private getLastFourArticles() {
@@ -30,7 +39,19 @@ export class Home implements OnInit {
       .subscribe({
         next: (data: Article[]) => {
           this.articles.set(data);
-          this.storeService.lastBloglogArticles$.next(data);
+          this.storeService.lastBlogArticles$.next(data);
+        },
+      });
+  }
+
+  private getLastVideos() {
+    this.actressService
+      .getVideos({ itemsPerPage: 4 })
+      .pipe(map((response: CollectionResponse<Video>) => response.member))
+      .subscribe({
+        next: (data: Video[]) => {
+          this.videos.set(data);
+          this.storeService.lastVideos$.next(data);
         },
       });
   }
