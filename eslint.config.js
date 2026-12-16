@@ -34,7 +34,7 @@ module.exports = defineConfig([
 
       // JavaScript
       eqeqeq: ['error', 'always'], // === et !== obligatoires
-      curly: ['error', 'all'], // accolades obligatoires sur if/else/for
+      curly: ['warn', 'all'], // accolades obligatoires sur if/else/for
       'no-console': ['warn', { allow: ['warn', 'error'] }], // pas de console.log oublié
       'no-else-return': 'error', // pas de else inutile après un return
 

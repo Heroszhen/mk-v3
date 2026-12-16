@@ -1,9 +1,18 @@
 @import 'tailwindcss';
 
 @theme {
+  --color-slate-purple: #5e5670;
   --color-accent: #5b3be8;
   --color-terracotta: #b5541a;
   --color-blush: #f6c9df;
+  --color-soft-pink: #f6b8da;
   --color-cream: #f5ece6;
   --color-lavender: #c9b2f8;
+
+  --font-sans: 'Nunito', system-ui, sans-serif;
+}
+
+@utility baloo {
+  font-family: 'Baloo 2', sans-serif;
+  font-weight: 800;
 }
