@@ -8,6 +8,7 @@
   --color-soft-pink: #f6b8da;
   --color-cream: #f5ece6;
   --color-lavender: #c9b2f8;
+  --color-ink: #2e2547;
 
   --font-sans: 'Nunito', system-ui, sans-serif;
 }
@@ -15,4 +16,16 @@
 @utility baloo {
   font-family: 'Baloo 2', sans-serif;
   font-weight: 800;
+}
+
+@utility input-mk {
+  @apply block rounded-2xl border-2 border-[#e2d8f7] bg-[#fbf8ff] px-4 py-3 font-normal text-ink transition outline-none focus:border-black focus:ring-4 focus:ring-accent/20 w-full;
+}
+
+@utility input-mk-rounded {
+  @apply input-mk rounded-full;
+}
+
+@utility btn-mk {
+  @apply cursor-pointer rounded-full bg-accent px-[25px] py-[15px] font-bold text-white transition enabled:hover:bg-accent/90 disabled:cursor-not-allowed disabled:opacity-50;
 }

@@ -1,5 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
+import { StoreService } from '../../services/store.service';
+import { toSignal } from '@angular/core/rxjs-interop';
 
 @Component({
   imports: [RouterLink, RouterLinkActive],
@@ -7,4 +9,7 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
   styleUrl: './nav.scss',
   templateUrl: './nav.html',
 })
-export class Nav {}
+export class Nav {
+  private readonly storeService = inject(StoreService);
+  protected readonly user = toSignal(this.storeService.user$, { requireSync: true });
+}

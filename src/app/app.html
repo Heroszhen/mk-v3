@@ -3,3 +3,8 @@
   <router-outlet />
 </main>
 <app-footer />
+
+@let message = loaderMessage()[0];
+@if (message) {
+<app-loader [message]="message" />
+}
