@@ -6,6 +6,7 @@ import { NotFound } from './components/not-found/not-found';
 import { Login } from './components/login/login';
 import { Video } from './components/actress/video/video';
 import { Videos } from './components/actress/videos/videos';
+import { Logup } from './components/logup/logup';
 
 export const routes: Routes = [
   {
@@ -15,6 +16,10 @@ export const routes: Routes = [
   {
     path: 'connexion',
     component: Login,
+  },
+  {
+    path: 'inscription',
+    component: Logup,
   },
   {
     path: 'blog',
