@@ -1,6 +1,6 @@
 import { inject, Service } from '@angular/core';
 import { BaseService } from './base.service';
-import { Observable } from 'rxjs';
+import { firstValueFrom, Observable } from 'rxjs';
 import { Login } from '../models/Login';
 import { User } from '../models/blog';
 import { StoreService } from './store.service';
@@ -17,17 +17,22 @@ export class AuthService extends BaseService {
     return this.http.post<LoginResponse>(this.baseUrl + '/login_check', login);
   }
 
-  getProfile() {
-    this.http.get<User>(this.baseUrl + '/users/profile', this.refreshHttpOptions(true)).subscribe({
-      next: (data: User) => {
-        this.storeService.user$.next([data]);
-      },
-    });
+  async getProfile(): Promise<User | null> {
+    try {
+      const user = await firstValueFrom(
+        this.http.get<User>(this.baseUrl + '/users/profile', this.refreshHttpOptions(true)),
+      );
+      this.storeService.user$.next([user]);
+      return user;
+    } catch {
+      return null;
+    }
   }
 
   doLogout() {
     localStorage.clear();
     this.storeService.user$.next([null]);
+    location.reload();
   }
 
   isConnected(): boolean {

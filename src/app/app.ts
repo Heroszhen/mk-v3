@@ -1,11 +1,10 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { Nav } from './shared/nav/nav';
 import { Footer } from './shared/footer/footer';
 import { Loader } from './shared/loader/loader';
 import { StoreService } from './services/store.service';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { AuthService } from './services/auth.service';
 
 @Component({
   imports: [RouterOutlet, Nav, Footer, Loader],
@@ -13,14 +12,9 @@ import { AuthService } from './services/auth.service';
   styleUrl: './app.scss',
   templateUrl: './app.html',
 })
-export class App implements OnInit {
+export class App {
   protected readonly storeService = inject(StoreService);
   protected readonly loaderMessage = toSignal(this.storeService.loaderMessage$, {
     requireSync: true,
   });
-  private readonly authService = inject(AuthService);
-
-  ngOnInit() {
-    this.authService.getProfile();
-  }
 }

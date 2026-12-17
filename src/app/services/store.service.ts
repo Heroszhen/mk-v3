@@ -1,6 +1,6 @@
 import { Service } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
-import { Article, User } from '../models/blog';
+import { Article, User, UserRole } from '../models/blog';
 import { Video } from '../models/actress';
 
 @Service()
@@ -9,4 +9,10 @@ export class StoreService {
   readonly lastVideos$ = new BehaviorSubject<Video[]>([]);
   readonly user$ = new BehaviorSubject<[User | null]>([null]);
   readonly loaderMessage$ = new BehaviorSubject<[string | null]>([null]);
+
+  isAdmin(): boolean {
+    const user = this.user$.getValue()[0];
+
+    return !!user?.roles.includes(UserRole.ADMIN);
+  }
 }

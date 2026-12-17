@@ -1,13 +1,24 @@
 <section class="filter-section"></section>
 <section class="main-section">
-  @for (
-    article of articles()
-      | paginate: { itemsPerPage: itemsPerPage, currentPage: page(), totalItems: totalItems() };
-    track article.id
-  ) {
-    {{ article.title }}<br />
-    <!-- votre carte d'article -->
-  }
+  <div class="container mx-auto max-w-[600px]">
+    @for (
+      article of articles()
+        | paginate: { itemsPerPage: itemsPerPage, currentPage: page(), totalItems: totalItems() };
+      track article.id
+    ) {
+      <article
+        class="mb-7 rounded-2xl border-2 border-transparent bg-white p-[24px] transition duration-300 hover:-translate-y-1 hover:border-lavender hover:shadow-xl">
+        <a
+          class="inline-block cursor-pointer baloo text-[24px] font-bold wrap-break-word"
+          [routerLink]="['/blog/article', article.id]"
+          >{{ article.title }}</a
+        >
+        <div class="mt-5 text-[14px] text-slate-purple">
+          {{ article.createdAt | date: 'dd/MM/yyyy' }}
+        </div>
+      </article>
+    }
 
-  <app-paginator (pageChange)="onPageChange($event)" />
+    <app-paginator (pageChange)="onPageChange($event)" />
+  </div>
 </section>
