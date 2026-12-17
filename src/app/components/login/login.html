@@ -1,42 +1,66 @@
 <section
-    class="relative min-h-[calc(100vh-300px)] md:min-h-[calc(100vh-200px)] bg-lavender flex justify-center items-center">
-    <svg class="absolute inset-0 h-full w-full" viewBox="0 0 1280 700" preserveAspectRatio="xMidYMid slice"
-        aria-hidden="true">
-        <path
-            d="M-60 80 C 60 -10 170 80 140 160 C 240 150 270 270 170 300 C 140 390 20 370 10 280 C -80 270 -110 150 -60 80 Z"
-            fill="#5B3BE8"></path>
-        <path
-            d="M1040 380 C 1140 330 1240 400 1210 480 C 1310 490 1320 610 1220 630 C 1190 720 1080 700 1090 620 C 990 620 970 500 1050 470 C 1010 430 1010 400 1040 380 Z"
-            fill="#A98BF3"></path>
-        <path
-            d="M900 -40 C 980 -60 1050 20 1010 70 C 1080 80 1090 160 1020 170 C 990 230 910 220 920 160 C 850 160 840 80 900 60 C 870 20 870 -20 900 -40 Z"
-            fill="#B79CF6"></path>
-    </svg>
-    <form class="relative p-[40px] bg-white rounded-4xl w-[440px] max-w-full" #loginForm="ngForm" (ngSubmit)="submit()">
-        <h1 class="text-[44px] baloo text-accent">Connexion</h1>
-        <div class="mb-5">
-            <label for="email">Mail*</label>
-            <input type="email" class="input-mk" id="email" name="email" #username="ngModel"
-                [(ngModel)]="loginM.username" required email autocomplete="email" />
-            @if (username.invalid && (username.dirty || username.touched)) {
-            <div class="text-red-600 mt-1">
-                @if (username.errors?.["required"]) { Le champ est obligatoire } @if (username.errors?.["email"]) { Mail
-                invalide }
-            </div>
-            }
+  class="relative flex min-h-[calc(100vh-300px)] items-center justify-center bg-lavender md:min-h-[calc(100vh-200px)]">
+  <svg
+    class="absolute inset-0 h-full w-full"
+    viewBox="0 0 1280 700"
+    preserveAspectRatio="xMidYMid slice"
+    aria-hidden="true">
+    <path
+      d="M-60 80 C 60 -10 170 80 140 160 C 240 150 270 270 170 300 C 140 390 20 370 10 280 C -80 270 -110 150 -60 80 Z"
+      fill="#5B3BE8"></path>
+    <path
+      d="M1040 380 C 1140 330 1240 400 1210 480 C 1310 490 1320 610 1220 630 C 1190 720 1080 700 1090 620 C 990 620 970 500 1050 470 C 1010 430 1010 400 1040 380 Z"
+      fill="#A98BF3"></path>
+    <path
+      d="M900 -40 C 980 -60 1050 20 1010 70 C 1080 80 1090 160 1020 170 C 990 230 910 220 920 160 C 850 160 840 80 900 60 C 870 20 870 -20 900 -40 Z"
+      fill="#B79CF6"></path>
+  </svg>
+  <form
+    #loginForm="ngForm"
+    class="relative w-[440px] max-w-full rounded-4xl bg-white p-[40px]"
+    (ngSubmit)="submit()">
+    <h1 class="baloo text-[44px] text-accent">Connexion</h1>
+    <div class="mb-5">
+      <label for="email">Mail*</label>
+      <input
+        #username="ngModel"
+        type="email"
+        class="input-mk"
+        id="email"
+        name="email"
+        required
+        email
+        autocomplete="email"
+        [(ngModel)]="loginM.username" />
+      @if (username.invalid && (username.dirty || username.touched)) {
+        <div class="mt-1 text-red-600">
+          @if (username.errors?.['required']) {
+            Le champ est obligatoire
+          }
+          @if (username.errors?.['email']) {
+            Mail invalide
+          }
         </div>
-        <div class="mb-5">
-            <label for="password">Mot de passe*</label>
-            <input type="password" class="input-mk" id="password" name="password" #password="ngModel"
-                [(ngModel)]="loginM.password" required />
-            @if (password.invalid && (password.dirty || password.touched)) {
-            <div class="text-red-600 mt-1">
-                @if (password.errors?.["required"]) { Le champ est obligatoire }
-            </div>
-            }
+      }
+    </div>
+    <div class="mb-5">
+      <label for="password">Mot de passe*</label>
+      <input
+        #password="ngModel"
+        type="password"
+        class="input-mk"
+        id="password"
+        name="password"
+        required
+        [(ngModel)]="loginM.password" />
+      @if (password.invalid && (password.dirty || password.touched)) {
+        <div class="mt-1 text-red-600">
+          @if (password.errors?.['required']) {
+            Le champ est obligatoire
+          }
         </div>
-        <button type="submit" class="btn-mk w-full" [disabled]="loginForm.invalid">
-            Envoyer
-        </button>
-    </form>
+      }
+    </div>
+    <button type="submit" class="w-full btn-mk" [disabled]="loginForm.invalid">Envoyer</button>
+  </form>
 </section>

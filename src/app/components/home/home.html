@@ -1,84 +1,96 @@
 <app-blob-banner />
 <section class="bg-cream p-[40px]">
-    <div class="container mx-auto">
-        <div class="flex flex-wrap justify-center">
-            <div class="relative mt-[-200px] w-full md:w-1/4 md:pr-[40px]">
-                <div id="card">
-                    <div>
-                        <img src="assets/invincible.png" alt="" />
-                    </div>
-                    <a routerLink="/blog"
-                        class="block bg-accent p-5 text-center baloo text-3xl text-cream uppercase hover:bg-accent/90">
-                        Lire le blog !
-                    </a>
-                </div>
-            </div>
-            <div class="mt-[100px] w-full md:mt-0 md:w-2/4 md:pl-[40px]">
-                <h1 class="baloo text-[56px] text-accent">Salut, moi c'est Zhen</h1>
-                <div class="mb-5 text-[20px] text-slate-purple">Je suis développeur web.</div>
-                <h2 class="baloo text-[35px] text-accent">Et MK, c'est quoi ?</h2>
-                <div class="mb-5 text-[20px] text-slate-purple">
-                    MK, c'est mon petit coin d'internet. Le blog est ouvert à tous : j'y rassemble les
-                    articles que j'ai trouvés intéressants. MK est aussi une collection personnelle de vidéos,
-                    de photos et d'actrices que j'aime.
-                </div>
-            </div>
+  <div class="container mx-auto">
+    <div class="flex flex-wrap justify-center">
+      <div class="relative mt-[-200px] w-full md:w-1/4 md:pr-[40px]">
+        <div id="card">
+          <div>
+            <img src="assets/invincible.png" alt="" />
+          </div>
+          <a
+            routerLink="/blog"
+            class="block bg-accent p-5 text-center baloo text-3xl text-cream uppercase hover:bg-accent/90">
+            Lire le blog !
+          </a>
         </div>
+      </div>
+      <div class="mt-[100px] w-full md:mt-0 md:w-2/4 md:pl-[40px]">
+        <h1 class="baloo text-[56px] text-accent">Salut, moi c'est Zhen</h1>
+        <div class="mb-5 text-[20px] text-slate-purple">Je suis développeur web.</div>
+        <h2 class="baloo text-[35px] text-accent">Et MK, c'est quoi ?</h2>
+        <div class="mb-5 text-[20px] text-slate-purple">
+          MK, c'est mon petit coin d'internet. Le blog est ouvert à tous : j'y rassemble les
+          articles que j'ai trouvés intéressants. MK est aussi une collection personnelle de vidéos,
+          de photos et d'actrices que j'aime.
+        </div>
+      </div>
     </div>
+  </div>
 </section>
 <section class="bg-soft-pink px-[40px] py-[70px]">
-    <h2 class="mb-[36px] text-center baloo text-[52px] text-white">Derniers articles</h2>
-    <div class="container mx-auto mb-[25px]">
-        <div class="flex flex-wrap justify-center">
-            @for (article of articles(); track article.id) {
-            <div class="w-full min-w-[200px] p-[10px] perspective-distant md:w-1/2 lg:w-1/4">
-                <a class="block rounded-xl bg-white p-[20px] text-center transition duration-300 hover:-rotate-x-3 hover:rotate-y-6 hover:shadow-xl"
-                    [routerLink]="['/blog/article', article.id]">
-                    <div class="mb-5 baloo text-[20px] wrap-break-word">{{ article.title }}</div>
-                    <span class="text-sm text-slate-purple">{{
-                        article.createdAt | date: 'dd/MM/yyyy'
-                        }}</span>
-                </a>
-            </div>
-            }
+  <h2 class="mb-[36px] text-center baloo text-[52px] text-white">Derniers articles</h2>
+  <div class="container mx-auto mb-[25px]">
+    <div class="flex flex-wrap justify-center">
+      @for (article of articles(); track article.id) {
+        <div class="w-full min-w-[200px] p-[10px] perspective-distant md:w-1/2 lg:w-1/4">
+          <a
+            class="block rounded-xl bg-white p-[20px] text-center transition duration-300 hover:-rotate-x-3 hover:rotate-y-6 hover:shadow-xl"
+            [routerLink]="['/blog/article', article.id]">
+            <div class="mb-5 baloo text-[20px] wrap-break-word">{{ article.title }}</div>
+            <span class="text-sm text-slate-purple">{{
+              article.createdAt | date: 'dd/MM/yyyy'
+            }}</span>
+          </a>
         </div>
+      }
     </div>
-    <div class="text-center">
-        <a class="inline-block rounded-4xl bg-accent px-[32px] py-[16px] font-bold text-white"
-            [routerLink]="['/blog']">Tous les articles</a>
-    </div>
+  </div>
+  <div class="text-center">
+    <a
+      class="inline-block rounded-4xl bg-accent px-[32px] py-[16px] font-bold text-white"
+      [routerLink]="['/blog']"
+      >Tous les articles</a
+    >
+  </div>
 </section>
 <section class="px-[40px] py-[70px]">
-    <div class="rounded-4xl bg-accent p-[40px]">
-        <div class="flex flex-wrap justify-between">
-            <div class="text-[30px] text-white">Envie de devenir membre ?</div>
-            <a class="rounded-4xl bg-[#f99c55] px-[32px] py-[16px] font-bold" [routerLink]="['/connexion']">Se
-                connecter</a>
-        </div>
+  <div class="rounded-4xl bg-accent p-[40px]">
+    <div class="flex flex-wrap justify-between">
+      <div class="text-[30px] text-white">Envie de devenir membre ?</div>
+      <a
+        class="rounded-4xl bg-[#f99c55] px-[32px] py-[16px] font-bold"
+        [routerLink]="['/connexion']"
+        >Se connecter</a
+      >
     </div>
+  </div>
 </section>
 <section class="bg-cream px-[40px] py-[70px]">
-    <h2 class="mb-[36px] text-center baloo text-[52px] text-accent">Dernières vidéos</h2>
-    <div class="container mx-auto mb-[25px]">
-        <div class="flex flex-wrap justify-center">
-            @for (video of videos(); track video.id) {
-            <div class="w-full min-w-[200px] p-[10px] perspective-distant md:w-1/2 lg:w-1/4">
-                <a class="block rounded-xl bg-white transition duration-300 hover:-rotate-x-9 hover:rotate-y-4 hover:shadow-xl"
-                    [routerLink]="['/video', video.id]">
-                    <div class="mb-5">
-                        <img alt="" class="rounded-xl" [src]="s3EndPoint + video.photo.name" />
-                    </div>
-                    <div class="p-[18px] wrap-break-word">
-                        <div class="mb-2 text-[20px] font-bold">{{ video.title }}</div>
-                        <span class="text-slate-purple">{{ video.actress.name }}</span>
-                    </div>
-                </a>
+  <h2 class="mb-[36px] text-center baloo text-[52px] text-accent">Dernières vidéos</h2>
+  <div class="container mx-auto mb-[25px]">
+    <div class="flex flex-wrap justify-center">
+      @for (video of videos(); track video.id) {
+        <div class="w-full min-w-[200px] p-[10px] perspective-distant md:w-1/2 lg:w-1/4">
+          <a
+            class="block rounded-xl bg-white transition duration-300 hover:-rotate-x-9 hover:rotate-y-4 hover:shadow-xl"
+            [routerLink]="['/video', video.id]">
+            <div class="mb-5">
+              <img alt="" class="rounded-xl" [src]="s3EndPoint + video.photo.name" />
             </div>
-            }
+            <div class="p-[18px] wrap-break-word">
+              <div class="mb-2 text-[20px] font-bold">{{ video.title }}</div>
+              <span class="text-slate-purple">{{ video.actress.name }}</span>
+            </div>
+          </a>
         </div>
+      }
     </div>
-    <div class="text-center">
-        <a class="inline-block rounded-4xl bg-accent px-[32px] py-[16px] font-bold text-white"
-            [routerLink]="['/videos']">Toutes les vidéos</a>
-    </div>
+  </div>
+  <div class="text-center">
+    <a
+      class="inline-block rounded-4xl bg-accent px-[32px] py-[16px] font-bold text-white"
+      [routerLink]="['/videos']"
+      >Toutes les vidéos</a
+    >
+  </div>
 </section>

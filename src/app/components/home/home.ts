@@ -26,10 +26,14 @@ export class Home implements OnInit {
 
   ngOnInit() {
     this.articles.set(this.storeService.lastBlogArticles$.getValue());
-    if (this.articles().length === 0) this.getLastFourArticles();
+    if (this.articles().length === 0) {
+      this.getLastFourArticles();
+    }
 
     this.videos.set(this.storeService.lastVideos$.getValue());
-    if (this.videos().length === 0) this.getLastVideos();
+    if (this.videos().length === 0) {
+      this.getLastVideos();
+    }
   }
 
   private getLastFourArticles() {

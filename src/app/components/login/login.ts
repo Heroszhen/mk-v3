@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { FormsModule } from "@angular/forms";
+import { FormsModule } from '@angular/forms';
 import { Login as LoginM } from '../../models/Login';
 import { AuthService, LoginResponse } from '../../services/auth.service';
 import { StoreService } from '../../services/store.service';
@@ -27,13 +27,12 @@ export class Login {
         next: async (data: LoginResponse) => {
           this.setLogin(data.token);
         },
-        error: () => { },
       });
   }
 
   private setLogin(token: string) {
-    localStorage.setItem("token", token);
-    this.router.navigateByUrl("/", { replaceUrl: true });
+    localStorage.setItem('token', token);
+    this.router.navigateByUrl('/', { replaceUrl: true });
     this.authService.getProfile();
   }
 }

@@ -14,8 +14,10 @@ import { AuthService } from './services/auth.service';
   templateUrl: './app.html',
 })
 export class App implements OnInit {
-  private readonly storeService = inject(StoreService);
-  protected readonly loaderMessage = toSignal(this.storeService.loaderMessage$, { requireSync: true });
+  protected readonly storeService = inject(StoreService);
+  protected readonly loaderMessage = toSignal(this.storeService.loaderMessage$, {
+    requireSync: true,
+  });
   private readonly authService = inject(AuthService);
 
   ngOnInit() {

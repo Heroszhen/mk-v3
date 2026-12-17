@@ -7,6 +7,6 @@ import { Video } from '../models/actress';
 export class StoreService {
   readonly lastBlogArticles$ = new BehaviorSubject<Article[]>([]);
   readonly lastVideos$ = new BehaviorSubject<Video[]>([]);
-  readonly user$ = new BehaviorSubject<[User | null]>([null])
-  readonly loaderMessage$ = new BehaviorSubject<[string | null]>([null])
+  readonly user$ = new BehaviorSubject<[User | null]>([null]);
+  readonly loaderMessage$ = new BehaviorSubject<[string | null]>([null]);
 }

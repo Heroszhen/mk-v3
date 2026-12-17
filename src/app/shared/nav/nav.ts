@@ -10,6 +10,6 @@ import { toSignal } from '@angular/core/rxjs-interop';
   templateUrl: './nav.html',
 })
 export class Nav {
-  private readonly storeService = inject(StoreService);
+  protected readonly storeService = inject(StoreService);
   protected readonly user = toSignal(this.storeService.user$, { requireSync: true });
 }

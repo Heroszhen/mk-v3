@@ -6,7 +6,7 @@ export abstract class BaseService {
   protected baseUrl = environment.baseUrl;
   protected http = inject(HttpClient);
 
-  refreshHttpOptions(needToken: boolean = false): { headers: HttpHeaders } {
+  refreshHttpOptions(needToken = false): { headers: HttpHeaders } {
     const headers: Record<string, string> = {
       'X-Requested-With': 'XMLHttpRequest',
       'Content-Type': 'application/json',
