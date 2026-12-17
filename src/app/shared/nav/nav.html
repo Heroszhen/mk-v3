@@ -1,42 +1,25 @@
-<nav
-  aria-label="Navigation principale"
+<nav aria-label="Navigation principale"
   class="flex flex-wrap items-center justify-center gap-x-10 gap-y-2 px-6 py-5 md:px-10">
   <div class="flex flex-wrap gap-1 text-[15px] font-bold uppercase">
-    <a
-      routerLink="/"
-      routerLinkActive="text-terracotta"
-      class="px-3.5 py-2.5 text-accent"
-      [routerLinkActiveOptions]="{ exact: true }"
-      >Accueil</a
-    >
-    <a routerLink="/blog" routerLinkActive="text-terracotta" class="px-3.5 py-2.5 text-accent"
-      >Blog</a
-    >
-    <a routerLink="/videos" routerLinkActive="text-terracotta" class="px-3.5 py-2.5 text-accent"
-      >Vidéos</a
-    >
+    <a routerLink="/" routerLinkActive="text-terracotta" class="px-3.5 py-2.5 text-accent"
+      [routerLinkActiveOptions]="{ exact: true }">Accueil</a>
+    <a routerLink="/blog" routerLinkActive="text-terracotta" class="px-3.5 py-2.5 text-accent">Blog</a>
+    <a routerLink="/videos" routerLinkActive="text-terracotta" class="px-3.5 py-2.5 text-accent">Vidéos</a>
   </div>
 
-  <a routerLink="/" class="font-display px-3 baloo text-7xl leading-none font-extrabold text-accent"
-    >MK</a
-  >
+  <a routerLink="/" class="font-display px-3 baloo text-7xl leading-none font-extrabold text-accent">MK</a>
 
   <div class="flex flex-wrap items-center gap-1 text-[15px] font-bold uppercase">
-    <a routerLink="/photos" routerLinkActive="text-terracotta" class="px-3.5 py-2.5 text-accent"
-      >Photos</a
-    >
-    <a routerLink="/actrices" routerLinkActive="text-terracotta" class="px-3.5 py-2.5 text-accent"
-      >Actrices</a
-    >
+    <a routerLink="/photos" routerLinkActive="text-terracotta" class="px-3.5 py-2.5 text-accent">Photos</a>
+    <a routerLink="/actrices" routerLinkActive="text-terracotta" class="px-3.5 py-2.5 text-accent">Actrices</a>
     @let currentUser = user()[0];
     @if (currentUser) {
-      <button type="button">DECONNEXION</button>
+    <button type="button"
+      class="ml-2 cursor-pointer rounded-full border-2 border-accent px-5 py-2 text-accent uppercase transition hover:bg-accent hover:text-white"
+      (click)="authService.doLogout()">DECONNEXION</button>
     } @else {
-      <a
-        routerLink="/connexion"
-        class="ml-2 rounded-full bg-accent px-5 py-2.5 text-white hover:bg-accent/90"
-        >CONNEXION</a
-      >
+    <a routerLink="/connexion"
+      class="ml-2 rounded-full bg-accent px-5 py-2.5 text-white hover:bg-accent/90">CONNEXION</a>
     }
   </div>
 </nav>

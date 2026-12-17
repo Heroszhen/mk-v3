@@ -30,7 +30,7 @@ export class AuthService extends BaseService {
     this.storeService.user$.next([null]);
   }
 
-  isLogined(): boolean {
+  isConnected(): boolean {
     const token = localStorage.getItem('token');
     return this.storeService.user$.getValue()[0] !== null || (!!token && token.trim() !== '');
   }

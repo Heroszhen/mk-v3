@@ -7,6 +7,7 @@ import { Login } from './components/login/login';
 import { Video } from './components/actress/video/video';
 import { Videos } from './components/actress/videos/videos';
 import { Logup } from './components/logup/logup';
+import { guestGuard } from './guards/guest.guard';
 
 export const routes: Routes = [
   {
@@ -16,10 +17,12 @@ export const routes: Routes = [
   {
     path: 'connexion',
     component: Login,
+    canActivate: [guestGuard],
   },
   {
     path: 'inscription',
     component: Logup,
+    canActivate: [guestGuard],
   },
   {
     path: 'blog',
