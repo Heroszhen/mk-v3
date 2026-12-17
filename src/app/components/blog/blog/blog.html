@@ -1,6 +1,13 @@
-<section class="filter-section">
-
-</section>
+<section class="filter-section"></section>
 <section class="main-section">
+  @for (
+    article of articles()
+      | paginate: { itemsPerPage: itemsPerPage, currentPage: page(), totalItems: totalItems() };
+    track article.id
+  ) {
+    {{ article.title }}<br />
+    <!-- votre carte d'article -->
+  }
 
+  <app-paginator (pageChange)="onPageChange($event)" />
 </section>

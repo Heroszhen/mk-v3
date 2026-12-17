@@ -1,0 +1,40 @@
+<pagination-template #p="paginationApi" [maxSize]="5" (pageChange)="pageChange.emit($event)">
+  @if (p.pages.length > 1) {
+    <div class="mt-10 flex flex-col items-center gap-4">
+      <nav
+        aria-label="Pagination"
+        class="flex flex-wrap items-center justify-center gap-2 font-bold">
+        @for (item of p.pages; track $index) {
+          @if (item.label === '...') {
+            <span class="px-1 text-slate-purple" aria-hidden="true">…</span>
+          } @else {
+            <button
+              type="button"
+              class="size-11 cursor-pointer rounded-full"
+              [class]="
+                p.getCurrent() === item.value
+                  ? 'bg-accent text-white'
+                  : 'bg-white text-accent hover:bg-lavender'
+              "
+              [attr.aria-current]="p.getCurrent() === item.value ? 'page' : null"
+              (click)="p.setCurrent(item.value)">
+              {{ item.label }}
+            </button>
+          }
+        }
+      </nav>
+
+      <label class="flex items-center gap-2.5 text-sm font-bold text-ink">
+        Aller à la page
+        <select
+          #select
+          class="cursor-pointer rounded-full border-2 border-[#e2d8f7] bg-[#fbf8ff] py-2.5 pr-10 pl-4 font-bold text-ink outline-none focus:border-accent focus:ring-4 focus:ring-accent/20"
+          (change)="p.setCurrent(+select.value)">
+          @for (n of range(p.getLastPage()); track n) {
+            <option [value]="n" [selected]="n === p.getCurrent()">Page {{ n }}</option>
+          }
+        </select>
+      </label>
+    </div>
+  }
+</pagination-template>

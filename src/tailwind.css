@@ -19,7 +19,7 @@
 }
 
 @utility input-mk {
-  @apply block w-full rounded-2xl border-2 border-[#e2d8f7] bg-[#fbf8ff] px-4 py-3 font-normal text-ink transition outline-none focus:border-black focus:ring-4 focus:ring-accent/20;
+  @apply block w-full rounded-2xl border-2 border-[#e2d8f7] bg-[#fbf8ff] px-4 py-3 font-normal text-ink transition outline-none focus:border-accent focus:ring-4 focus:ring-accent/20;
 }
 
 @utility input-mk-rounded {
