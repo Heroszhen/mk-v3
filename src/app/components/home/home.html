@@ -7,7 +7,8 @@
           <div>
             <img src="assets/invincible.png" alt="" />
           </div>
-          <a routerLink="/blog"
+          <a
+            routerLink="/blog"
             class="block bg-accent p-5 text-center baloo text-3xl text-cream uppercase hover:bg-accent/90">
             Lire le blog !
           </a>
@@ -31,28 +32,36 @@
   <div class="container mx-auto mb-[25px]">
     <div class="flex flex-wrap justify-center">
       @for (article of articles(); track article.id) {
-      <div class="w-full min-w-[200px] p-[10px] perspective-distant md:w-1/2 lg:w-1/4">
-        <a class="block rounded-xl bg-white p-[20px] text-center transition duration-300 hover:-rotate-x-3 hover:rotate-y-6 hover:shadow-xl"
-          [routerLink]="['/blog/article', article.id]">
-          <div class="mb-5 baloo text-[20px] wrap-break-word">{{ article.title }}</div>
-          <span class="text-sm text-slate-purple">{{
-            article.createdAt | date: 'dd/MM/yyyy'
+        <div class="w-full min-w-[200px] p-[10px] perspective-distant md:w-1/2 lg:w-1/4">
+          <a
+            class="block rounded-xl bg-white p-[20px] text-center transition duration-300 hover:-rotate-x-3 hover:rotate-y-6 hover:shadow-xl"
+            [routerLink]="['/blog/article', article.id]">
+            <div class="mb-5 baloo text-[20px] wrap-break-word">{{ article.title }}</div>
+            <span class="text-sm text-slate-purple">{{
+              article.createdAt | date: 'dd/MM/yyyy'
             }}</span>
-        </a>
-      </div>
+          </a>
+        </div>
       }
     </div>
   </div>
   <div class="text-center">
-    <a class="inline-block rounded-4xl bg-accent px-[32px] py-[16px] font-bold text-white" [routerLink]="['/blog']">Tous
-      les articles</a>
+    <a
+      class="inline-block rounded-4xl bg-accent px-[32px] py-[16px] font-bold text-white"
+      [routerLink]="['/blog']"
+      >Tous les articles</a
+    >
   </div>
 </section>
 <section class="px-[40px] py-[70px]">
   <div class="rounded-4xl bg-accent p-[40px]">
     <div class="flex flex-wrap justify-between">
       <div class="text-[30px] text-white">Envie de devenir membre ?</div>
-      <a class="rounded-4xl bg-[#f99c55] px-[32px] py-[16px] font-bold" [routerLink]="['/inscription']">S'inscrire</a>
+      <a
+        class="rounded-4xl bg-[#f99c55] px-[32px] py-[16px] font-bold"
+        [routerLink]="['/inscription']"
+        >S'inscrire</a
+      >
     </div>
   </div>
 </section>
@@ -61,23 +70,27 @@
   <div class="container mx-auto mb-[25px]">
     <div class="flex flex-wrap justify-center">
       @for (video of videos(); track video.id) {
-      <div class="w-full min-w-[200px] p-[10px] perspective-distant md:w-1/2 lg:w-1/4">
-        <a class="block rounded-xl bg-white transition duration-300 hover:-rotate-x-9 hover:rotate-y-4 hover:shadow-xl"
-          [routerLink]="['/video', video.id]">
-          <div class="mb-5">
-            <img alt="" class="rounded-xl" [src]="s3EndPoint + video.photo.name" />
-          </div>
-          <div class="p-[18px] wrap-break-word">
-            <div class="mb-2 text-[20px] font-bold">{{ video.title }}</div>
-            <span class="text-slate-purple">{{ video.actress.name }}</span>
-          </div>
-        </a>
-      </div>
+        <div class="w-full min-w-[200px] p-[10px] perspective-distant md:w-1/2 lg:w-1/4">
+          <a
+            class="block rounded-xl bg-white transition duration-300 hover:-rotate-x-9 hover:rotate-y-4 hover:shadow-xl"
+            [routerLink]="['/video', video.id]">
+            <div class="mb-5">
+              <img alt="" class="rounded-xl" [src]="s3EndPoint + video.photo.name" />
+            </div>
+            <div class="p-[18px] wrap-break-word">
+              <div class="mb-2 text-[20px] font-bold">{{ video.title }}</div>
+              <span class="text-slate-purple">{{ video.actress.name }}</span>
+            </div>
+          </a>
+        </div>
       }
     </div>
   </div>
   <div class="text-center">
-    <a class="inline-block rounded-4xl bg-accent px-[32px] py-[16px] font-bold text-white"
-      [routerLink]="['/videos']">Toutes les vidéos</a>
+    <a
+      class="inline-block rounded-4xl bg-accent px-[32px] py-[16px] font-bold text-white"
+      [routerLink]="['/videos']"
+      >Toutes les vidéos</a
+    >
   </div>
 </section>

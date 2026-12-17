@@ -1,4 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
+import { Article } from '../../../models/blog';
+import { BlogService } from '../../../services/blog.service';
 
 @Component({
   imports: [],
@@ -6,4 +8,7 @@ import { Component } from '@angular/core';
   styleUrl: './blog.scss',
   templateUrl: './blog.html',
 })
-export class Blog {}
+export class Blog {
+  protected readonly articles = signal<Article[]>([]);
+  private readonly blogService = inject(BlogService);
+}
