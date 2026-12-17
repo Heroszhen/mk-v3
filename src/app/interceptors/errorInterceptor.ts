@@ -6,12 +6,16 @@ import { environment } from '../../environments/environment';
 
 export const errorInterceptor: HttpInterceptorFn = (req, next) => {
   const authService = inject(AuthService);
+  const urls = [
+    environment.baseUrl + '/login_check',
+    environment.baseUrl + '/users/profile',
+  ];
 
   return next(req).pipe(
     catchError((error: HttpErrorResponse) => {
       if (
         error.status === 401 &&
-        !req.url.endsWith('/login_check') &&
+        !urls.includes(req.url) &&
         req.headers.has('Authorization')
       ) {
         authService.doLogout();
