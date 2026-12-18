@@ -22,4 +22,11 @@ export class BlogService extends BaseService {
       this.refreshHttpOptions(),
     );
   }
+
+  getArticle(id: string): Observable<Article> {
+    return this.http.get<Article>(
+      this.baseRoute + '/articles/' + id,
+      this.refreshHttpOptions(),
+    );
+  }
 }

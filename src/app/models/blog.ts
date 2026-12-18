@@ -20,7 +20,8 @@ export interface CollectionResponse<T = unknown> {
 export interface Article {
   id: string;
   title: string;
-  link: string;
+  link?: string;
+  content?: string;
   createdAt: string;
 }
 
