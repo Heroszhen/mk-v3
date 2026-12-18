@@ -28,3 +28,9 @@ export interface Category {
   id: string;
   name: string;
 }
+
+export interface ArticleFilter {
+  title: string;
+  categories: string[];
+  page: number;
+}

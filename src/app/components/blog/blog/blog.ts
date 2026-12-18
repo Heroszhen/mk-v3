@@ -1,5 +1,5 @@
-import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
-import { Article, Category, CollectionResponse } from '../../../models/blog';
+import { Component, DestroyRef, effect, inject, OnInit, signal } from '@angular/core';
+import { Article, ArticleFilter, Category, CollectionResponse } from '../../../models/blog';
 import { BlogService } from '../../../services/blog.service';
 import { Paginator } from '../../../shared/paginator/paginator';
 import { NgxPaginationModule } from 'ngx-pagination';
@@ -8,6 +8,7 @@ import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { DatePipe } from '@angular/common';
 import { debounceTime, distinctUntilChanged, map } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { StoreService } from '../../../services/store.service';
 
 @Component({
   imports: [Paginator, NgxPaginationModule, RouterLink, ReactiveFormsModule, DatePipe],
@@ -27,17 +28,40 @@ export class Blog implements OnInit {
     categories: [[] as string[]],
   });
   protected readonly destroyRef = inject(DestroyRef);
+  protected readonly storeService = inject(StoreService);
+
+  constructor() {
+    effect(() => {
+      this.setArticleFilter();
+    });
+  }
 
   ngOnInit() {
+    const articleFilter: ArticleFilter | null = this.storeService.blogArticleFilter$.getValue()[0];
+    if (articleFilter !== null) {
+      this.page.set(articleFilter.page);
+      this.articleSearchForm.patchValue({
+        title: articleFilter.title,
+        categories: articleFilter.categories,
+      });
+    }
+
     this.getArticles();
     this.getCategories();
 
     this.articleSearchForm.valueChanges
-      .pipe(debounceTime(1000), distinctUntilChanged(), takeUntilDestroyed(this.destroyRef))
+      .pipe(debounceTime(700), distinctUntilChanged(), takeUntilDestroyed(this.destroyRef))
       .subscribe(() => {
         this.page.set(1);
+        this.setArticleFilter();
         this.getArticles();
       });
+  }
+
+  private setArticleFilter() {
+    this.storeService.blogArticleFilter$.next([
+      { page: this.page(), ...this.articleSearchForm.getRawValue() },
+    ]);
   }
 
   private getArticles() {
@@ -47,7 +71,7 @@ export class Blog implements OnInit {
     };
 
     if (categories.length > 0) {
-      params['category[]'] = categories;
+      params['categories[]'] = categories;
     }
 
     this.blogService
