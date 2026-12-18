@@ -1,5 +1,5 @@
 <section
-  class="relative flex min-h-[calc(100vh-300px)] items-center justify-center bg-lavender md:min-h-[calc(100vh-200px)]">
+  class="relative flex min-h-[calc(100vh-300px)] items-center justify-center bg-lavender p-[10px] md:min-h-[calc(100vh-200px)]">
   <svg
     class="absolute inset-0 h-full w-full"
     viewBox="0 0 1280 700"
@@ -52,7 +52,8 @@
         id="password"
         name="password"
         required
-        [(ngModel)]="loginM.password" />
+        [(ngModel)]="loginM.password"
+        autocomplete="off" />
       @if (password.invalid && (password.dirty || password.touched)) {
         <div class="mt-1 text-red-600">
           @if (password.errors?.['required']) {
@@ -61,6 +62,11 @@
         </div>
       }
     </div>
+    @if (errMsg() !== null) {
+      <div class="mb-5 rounded-2xl border border-red-600 bg-red-100 p-4 text-red-600">
+        {{ errMsg() }}
+      </div>
+    }
     <button type="submit" class="w-full btn-mk" [disabled]="loginForm.invalid">Envoyer</button>
   </form>
 </section>

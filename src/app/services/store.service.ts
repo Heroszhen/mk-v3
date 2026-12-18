@@ -12,7 +12,6 @@ export class StoreService {
 
   //blog
   readonly blogArticleFilter$ = new BehaviorSubject<[ArticleFilter | null]>([null]);
-  readonly blogArticles = new BehaviorSubject<Article[]>([]);
 
   isAdmin(): boolean {
     const user = this.user$.getValue()[0];

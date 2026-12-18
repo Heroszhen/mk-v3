@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Login as LoginM } from '../../models/Login';
 import { AuthService, LoginResponse } from '../../services/auth.service';
@@ -13,12 +13,14 @@ import { Router } from '@angular/router';
   templateUrl: './login.html',
 })
 export class Login {
+  protected readonly errMsg = signal<string | null>(null);
   protected readonly loginM = new LoginM();
   private readonly authService = inject(AuthService);
   private readonly storeService = inject(StoreService);
   private readonly router = inject(Router);
 
   submit() {
+    this.errMsg.set(null);
     this.storeService.loaderMessage$.next(['Connexion en cours']);
     this.authService
       .doLogin(this.loginM)
@@ -27,12 +29,15 @@ export class Login {
         next: async (data: LoginResponse) => {
           this.setLogin(data.token);
         },
+        error: () => {
+          this.errMsg.set('Mail ou mot de passe incorrect');
+        },
       });
   }
 
   private setLogin(token: string) {
     localStorage.setItem('token', token);
-    this.router.navigateByUrl('/', { replaceUrl: true });
     this.authService.getProfile();
+    this.router.navigateByUrl('/', { replaceUrl: true });
   }
 }

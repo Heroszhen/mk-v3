@@ -25,6 +25,7 @@ export class AuthService extends BaseService {
       this.storeService.user$.next([user]);
       return user;
     } catch {
+      localStorage.removeItem('token');
       return null;
     }
   }
