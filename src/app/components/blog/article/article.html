@@ -1,31 +1,40 @@
 @let data = article();
 <section class="filter-section bg-soft-pink">
-    <div class="container mx-auto max-w-[760px]">
-        <div class="mb-[20px]">
-            <a routerLink="/blog" class="cursor-pointer font-bold text-accent"><span aria-hidden="true">←</span> Retour
-                au blog</a>
-        </div>
-        <h1 class="text-[50px] text-accent baloo font-bold">{{ data?.title ?? '' }}</h1>
-        @if (data !== null) {
-        <div class="text-[14px] text-slate-purple mb-7">
-            {{ data.createdAt | date: 'dd/MM/yyyy' }}
-        </div>
-        @if (data.link !== null) {
-        <a [href]="data.link" target="_blank" class="btn-mk inline-flex bg-[#f99c55]">
-            Voir la source
-            <svg class="size-4 ml-3 mt-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M7 17L17 7" />
-                <path d="M8 7h9v9" />
-            </svg>
-        </a>
-        }
-        }
+  <div class="container mx-auto max-w-[760px]">
+    <div class="mb-[20px]">
+      <a routerLink="/blog" class="cursor-pointer font-bold text-accent"
+        ><span aria-hidden="true">←</span> Retour au blog</a
+      >
     </div>
+    <h1 class="baloo text-[50px] font-bold text-accent">{{ data?.title ?? '' }}</h1>
+    @if (data !== null) {
+      <div class="mb-7 text-[14px] text-slate-purple">
+        {{ data.createdAt | date: 'dd/MM/yyyy' }}
+      </div>
+      @if (data.link !== null) {
+        <a [href]="data.link" target="_blank" class="inline-flex btn-mk bg-[#f99c55]">
+          Voir la source
+          <svg
+            class="mt-1 ml-3 size-4"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true">
+            <path d="M7 17L17 7" />
+            <path d="M8 7h9v9" />
+          </svg>
+        </a>
+      }
+    }
+  </div>
 </section>
 <section class="main-section">
-    @if (data !==null && data.content !== null) {
-    <div class="container mx-auto max-w-[760px] bg-white rounded-2xl p-[44px] wrap-break-word"
-        [innerHTML]="data.content"></div>
-    }
+  @if (data !== null && data.content !== null) {
+    <div
+      class="container mx-auto prose max-w-[760px] rounded-2xl bg-white p-[20px] wrap-break-word md:p-[44px]"
+      [innerHTML]="data.content"></div>
+  }
 </section>

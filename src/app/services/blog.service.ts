@@ -24,9 +24,6 @@ export class BlogService extends BaseService {
   }
 
   getArticle(id: string): Observable<Article> {
-    return this.http.get<Article>(
-      this.baseRoute + '/articles/' + id,
-      this.refreshHttpOptions(),
-    );
+    return this.http.get<Article>(this.baseRoute + '/articles/' + id, this.refreshHttpOptions());
   }
 }

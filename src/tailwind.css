@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@plugin '@tailwindcss/typography';
 
 @theme {
   --color-slate-purple: #5e5670;
@@ -35,9 +36,9 @@
 }
 
 @utility main-section {
-  @apply min-h-[calc(100vh-200px)] bg-cream p-[40px];
+  @apply min-h-[calc(100vh-200px)] bg-cream p-[10px] md:p-[40px];
 }
 
 @utility filter-section {
-  @apply bg-lavender p-[40px];
+  @apply bg-lavender p-[10px] md:p-[40px];
 }

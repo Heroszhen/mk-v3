@@ -18,13 +18,11 @@ export class Article implements OnInit {
   ngOnInit() {
     const id = this.route.snapshot.paramMap.get('id');
     if (id) {
-      this.blogService
-        .getArticle(id)
-        .subscribe({
-          next: (data: BlogArticle) => {
-            this.article.set(data);
-          },
-        });
+      this.blogService.getArticle(id).subscribe({
+        next: (data: BlogArticle) => {
+          this.article.set(data);
+        },
+      });
     }
   }
 }
