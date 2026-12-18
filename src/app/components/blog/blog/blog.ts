@@ -1,11 +1,13 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
-import { Article, CollectionResponse } from '../../../models/blog';
+import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
+import { Article, Category, CollectionResponse } from '../../../models/blog';
 import { BlogService } from '../../../services/blog.service';
 import { Paginator } from '../../../shared/paginator/paginator';
 import { NgxPaginationModule } from 'ngx-pagination';
 import { RouterLink } from '@angular/router';
-import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { DatePipe } from '@angular/common';
+import { debounceTime, distinctUntilChanged, map } from 'rxjs';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   imports: [Paginator, NgxPaginationModule, RouterLink, ReactiveFormsModule, DatePipe],
@@ -14,42 +16,75 @@ import { DatePipe } from '@angular/common';
   templateUrl: './blog.html',
 })
 export class Blog implements OnInit {
-  articleSearchForm: FormGroup | null = null;
   protected readonly articles = signal<Article[]>([]);
+  protected readonly categories = signal<Category[]>([]);
   protected readonly page = signal(1);
   protected readonly totalItems = signal(0);
   protected readonly itemsPerPage = 6;
-  private readonly blogService = inject(BlogService);
-  private readonly fb = inject(FormBuilder);
+  protected readonly blogService = inject(BlogService);
+  protected readonly articleSearchForm = inject(FormBuilder).nonNullable.group({
+    title: '',
+    categories: [[] as string[]],
+  });
+  protected readonly destroyRef = inject(DestroyRef);
 
   ngOnInit() {
     this.getArticles();
+    this.getCategories();
 
-    // this.articleSearchForm = this.fb.group(
-    //   {
-    //     title: [null as string | null],
-    //     categories: [[] as string[]],
-    //     actress: [null as string | null],
-    //     createdAt: ["desc" as "asc" | "desc"],
-    //     needJasmine: [null as boolean | null],
-    //     afterAt: [null as string | null],
-    //     beforeAt: [null as string | null],
-    //   },
-    // );
+    this.articleSearchForm.valueChanges
+      .pipe(debounceTime(1000), distinctUntilChanged(), takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => {
+        this.page.set(1);
+        this.getArticles();
+      });
   }
 
-  getArticles() {
-    this.blogService.getArticles({ page: this.page(), itemsPerPage: this.itemsPerPage }).subscribe({
-      next: (data: CollectionResponse<Article>) => {
-        this.articles.set(data.member);
-        this.totalItems.set(data.totalItems);
-      },
-    });
+  private getArticles() {
+    const { title, categories } = this.articleSearchForm.getRawValue();
+    const params: Record<string, string | number | string[]> = {
+      'search[title]': title.trim(),
+    };
+
+    if (categories.length > 0) {
+      params['category[]'] = categories;
+    }
+
+    this.blogService
+      .getArticles({ page: this.page(), itemsPerPage: this.itemsPerPage, ...params })
+      .subscribe({
+        next: (data: CollectionResponse<Article>) => {
+          this.articles.set(data.member);
+          this.totalItems.set(data.totalItems);
+        },
+      });
   }
 
   protected onPageChange(page: number) {
     this.page.set(page);
     this.getArticles();
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  private getCategories() {
+    this.blogService
+      .getCategories()
+      .pipe(map((response: CollectionResponse<Category>) => response.member))
+      .subscribe({
+        next: (data: Category[]) => {
+          this.categories.set(data);
+        },
+      });
+  }
+
+  protected toggleCategory(id: string) {
+    const control = this.articleSearchForm.controls.categories;
+    const selected = control.value;
+
+    control.setValue(selected.includes(id) ? selected.filter((c) => c !== id) : [...selected, id]);
+  }
+
+  protected isSelected(id: string): boolean {
+    return this.articleSearchForm.controls.categories.value.includes(id);
   }
 }

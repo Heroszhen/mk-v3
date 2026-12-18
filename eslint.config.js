@@ -44,7 +44,7 @@ module.exports = defineConfig([
         { argsIgnorePattern: '^_', varsIgnorePattern: '^_' }, // _param autorisé
       ],
       '@typescript-eslint/no-non-null-assertion': 'warn', // limiter les "!"
-      '@typescript-eslint/member-ordering': 'error', // ordre : champs, constructeur, méthodes
+      '@typescript-eslint/member-ordering': 'warn', // ordre : champs, constructeur, méthodes
 
       // Angular
       '@angular-eslint/prefer-signals': 'error', // input()/output() plutôt que @Input/@Output

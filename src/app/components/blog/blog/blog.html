@@ -1,4 +1,32 @@
-<section class="filter-section"></section>
+<section class="filter-section">
+  <div class="container mx-auto max-w-[600px]">
+    <h1 class="mb-[20px] baloo text-[56px] text-accent">Rechercher un article</h1>
+    <form [formGroup]="articleSearchForm">
+      <div class="mb-3">
+        <label for="title">Titre</label>
+        <input
+          type="search"
+          class="input-mk"
+          id="title"
+          name="title"
+          placeholder="titre"
+          formControlName="title" />
+      </div>
+      <div class="flex flex-wrap">
+        @for (category of categories(); track category.id) {
+          <button
+            type="button"
+            class="mr-3 mb-3 cursor-pointer rounded-4xl px-[18px] py-[8px]"
+            [class]="isSelected(category.id) ? 'bg-accent text-white' : 'bg-white text-accent'"
+            [attr.aria-pressed]="isSelected(category.id)"
+            (click)="toggleCategory(category.id)">
+            {{ category.name }}
+          </button>
+        }
+      </div>
+    </form>
+  </div>
+</section>
 <section class="main-section">
   <div class="container mx-auto max-w-[600px]">
     @for (

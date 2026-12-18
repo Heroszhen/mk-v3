@@ -23,3 +23,8 @@ export interface Article {
   link: string;
   createdAt: string;
 }
+
+export interface Category {
+  id: string;
+  name: string;
+}
