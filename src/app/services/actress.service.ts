@@ -20,6 +20,10 @@ export class ActressService extends BaseService {
     });
   }
 
+  getVideo(videoId: string): Observable<Video> {
+    return this.http.get<Video>(this.baseUrl + '/videos/' + videoId, this.refreshHttpOptions());
+  }
+
   getActressesName(): Observable<CollectionResponse<Actress>> {
     return this.http.get<CollectionResponse<Actress>>(
       this.baseUrl + '/actresses/name',

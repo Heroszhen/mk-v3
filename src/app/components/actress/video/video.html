@@ -1,1 +1,34 @@
-<p>video works!</p>
+<section class="filter-section">
+  <div class="container mx-auto min-h-[200px] text-center"></div>
+</section>
+<section class="main-section min-h-[600px]">
+  <div class="container mx-auto">
+    <a
+      routerLink="/videos"
+      class="mb-4 inline-block font-bold text-accent"
+      >← Toutes les vidéos</a
+    >
+    @let data = video();
+    @if (data !== null) {
+      <section>
+        <h1 class="mb-4 text-[30px] font-bold text-accent">{{ data.title }}</h1>
+        <a
+          [routerLink]="['/actrice', data.actress.id]"
+          class="inline-flex cursor-pointer items-center rounded-4xl bg-white px-1 py-2">
+          <div class="mr-3 h-[36px] w-[36px] rounded-full bg-blush"></div>
+          <span class="font-bold">{{ data.actress.name }}</span>
+        </a>
+        @if (data.createdAt) {
+          <div class="mt-5 text-[14px] text-slate-purple">
+            {{ data.createdAt | date: 'dd/MM/yyyy' }}
+          </div>
+        }
+        @if (data.description) {
+          <div
+            class="prose mt-5 max-w-full rounded-2xl bg-white p-[20px] wrap-break-word md:p-[44px]"
+            [innerHTML]="data.description"></div>
+        }
+      </section>
+    }
+  </div>
+</section>

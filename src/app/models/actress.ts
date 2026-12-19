@@ -20,6 +20,7 @@ export interface Video {
   videoType: string;
   website: string;
   description: string | null;
+  createdAt?: string;
 }
 
 export interface Category {
