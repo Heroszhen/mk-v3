@@ -1,3 +1,5 @@
+import { SearchFilter } from './blog';
+
 export interface Photo {
   id: string;
   name: string;
@@ -18,4 +20,15 @@ export interface Video {
   videoType: string;
   website: string;
   description: string | null;
+}
+
+export interface Category {
+  id: string;
+  name: string;
+}
+
+export interface VideoFilter extends SearchFilter {
+  title: string;
+  actress: string;
+  categories: string[];
 }

@@ -5,7 +5,9 @@
       <div class="relative mt-[-200px] w-full md:w-1/4 md:pr-[40px]">
         <div id="card">
           <div>
-            <img src="assets/invincible.png" alt="" />
+            <img
+              src="assets/invincible.png"
+              alt="" />
           </div>
           <a
             routerLink="/blog"
@@ -75,7 +77,10 @@
             class="block rounded-xl bg-white transition duration-300 hover:-rotate-x-9 hover:rotate-y-4 hover:shadow-xl"
             [routerLink]="['/video', video.id]">
             <div class="mb-5">
-              <img alt="" class="rounded-xl" [src]="s3EndPoint + video.photo.name" />
+              <img
+                alt=""
+                class="rounded-xl"
+                [src]="s3EndPoint + video.photo.name" />
             </div>
             <div class="p-[18px] wrap-break-word">
               <div class="mb-2 text-[20px] font-bold">{{ video.title }}</div>

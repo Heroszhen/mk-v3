@@ -30,8 +30,11 @@ export interface Category {
   name: string;
 }
 
-export interface ArticleFilter {
+export interface SearchFilter {
+  page: number;
+}
+
+export interface ArticleFilter extends SearchFilter {
   title: string;
   categories: string[];
-  page: number;
 }

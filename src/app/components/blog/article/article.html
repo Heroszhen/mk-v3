@@ -2,7 +2,9 @@
 <section class="filter-section bg-soft-pink">
   <div class="container mx-auto max-w-[760px]">
     <div class="mb-[20px]">
-      <a routerLink="/blog" class="cursor-pointer font-bold text-accent"
+      <a
+        routerLink="/blog"
+        class="cursor-pointer font-bold text-accent"
         ><span aria-hidden="true">←</span> Retour au blog</a
       >
     </div>
@@ -12,7 +14,10 @@
         {{ data.createdAt | date: 'dd/MM/yyyy' }}
       </div>
       @if (data.link !== null) {
-        <a [href]="data.link" target="_blank" class="inline-flex btn-mk bg-[#f99c55]">
+        <a
+          [href]="data.link"
+          target="_blank"
+          class="inline-flex btn-mk bg-[#f99c55]">
           Voir la source
           <svg
             class="mt-1 ml-3 size-4"
