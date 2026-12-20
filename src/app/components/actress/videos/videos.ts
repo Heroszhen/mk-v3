@@ -1,5 +1,5 @@
 import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
-import { Actress, Category, Video } from '../../../models/actress';
+import { Actress, Category, Video, VideoFilter } from '../../../models/actress';
 import { ActressService } from '../../../services/actress.service';
 import { CollectionResponse, User, UserRole } from '../../../models/blog';
 import { environment } from '../../../../environments/environment';
@@ -9,7 +9,7 @@ import { NgxPaginationModule } from 'ngx-pagination';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { StoreService } from '../../../services/store.service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { debounceTime, distinctUntilChanged, map } from 'rxjs';
+import { debounceTime, distinctUntilChanged, map, Subscription } from 'rxjs';
 
 @Component({
   imports: [RouterLink, Paginator, NgxPaginationModule, ReactiveFormsModule],
@@ -34,8 +34,19 @@ export class Videos implements OnInit {
   protected readonly storeService = inject(StoreService);
   private readonly destroyRef = inject(DestroyRef);
   protected readonly isAdmin = signal<boolean>(false);
+  private request?: Subscription;
 
   ngOnInit() {
+    const videoFilter: VideoFilter | null = this.storeService.videoFilter$.getValue()[0];
+    if (videoFilter !== null) {
+      this.page.set(videoFilter.page);
+      this.searchForm.patchValue({
+        title: videoFilter.title,
+        actress: videoFilter.actress,
+        categories: videoFilter.categories,
+      });
+    }
+
     this.getVideos();
     this.getActresses();
 
@@ -59,6 +70,8 @@ export class Videos implements OnInit {
   }
 
   private getVideos() {
+    this.request?.unsubscribe();
+
     const { title, actress, categories } = this.searchForm.getRawValue();
     const params: Record<string, string | number | string[]> = {
       'search[title]': title.trim(),
@@ -71,7 +84,12 @@ export class Videos implements OnInit {
     if (categories.length > 0) {
       params['categoryIds[]'] = categories;
     }
-    this.actressService
+
+    this.storeService.videoFilter$.next([
+      { page: this.page(), ...this.searchForm.getRawValue() },
+    ]);
+
+    this.request = this.actressService
       .getVideos({ page: this.page(), itemsPerPage: this.itemsPerPage, ...params })
       .subscribe({
         next: (data: CollectionResponse<Video>) => {
