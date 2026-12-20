@@ -1,5 +1,20 @@
+@let data = video();
 <section class="filter-section">
-  <div class="container mx-auto min-h-[200px] text-center"></div>
+  <div
+    class="container mx-auto min-h-[200px] text-center"
+    #video_container>
+    @if (data !== null && videoContainerWidth() !== null) {
+      @if (data.videoType === videoTypeExterne) {
+        <img
+          alt=""
+          [src]="s3EndPoint + data.photo.name" />
+      } @else {
+        <app-video-player
+          [video]="data"
+          [maxWidth]="videoContainerWidth()" />
+      }
+    }
+  </div>
 </section>
 <section class="main-section min-h-[600px]">
   <div class="container mx-auto max-w-[1000px]">
@@ -8,16 +23,40 @@
       class="mb-4 inline-block font-bold text-accent"
       >← Toutes les vidéos</a
     >
-    @let data = video();
     @if (data !== null) {
       <section>
         <h1 class="mb-4 text-[30px] font-bold text-accent">{{ data.title }}</h1>
-        <a
-          [routerLink]="['/actrice', data.actress.id]"
-          class="inline-flex cursor-pointer items-center rounded-4xl bg-white px-1 py-2">
-          <div class="mr-3 h-[36px] w-[36px] rounded-full bg-blush"></div>
-          <span class="font-bold">{{ data.actress.name }}</span>
-        </a>
+        <div class="flex w-full flex-wrap">
+          <div class="mb-3 w-full md:mb-0 md:w-1/2">
+            <a
+              [routerLink]="['/actrice', data.actress.id]"
+              class="inline-flex cursor-pointer items-center rounded-4xl bg-white px-2 py-2">
+              <div class="mr-3 h-[36px] w-[36px] rounded-full bg-blush"></div>
+              <span class="font-bold">{{ data.actress.name }}</span>
+            </a>
+          </div>
+          <div class="w-full md:w-1/2 md:text-right">
+            <a
+              [href]="data.website"
+              target="_blank"
+              class="inline-flex btn-mk bg-[#f99c55]">
+              Voir la source
+              <svg
+                class="mt-1 ml-3 size-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true">
+                <path d="M7 17L17 7" />
+                <path d="M8 7h9v9" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
         @if (data.createdAt) {
           <div class="mt-5 text-[14px] text-slate-purple">
             {{ data.createdAt | date: 'dd/MM/yyyy' }}
