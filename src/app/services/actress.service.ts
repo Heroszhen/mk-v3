@@ -37,4 +37,13 @@ export class ActressService extends BaseService {
       this.refreshHttpOptions(),
     );
   }
+
+  getActresses(
+    params: Record<string, string | boolean | string[] | number> = {},
+  ): Observable<CollectionResponse<Actress>> {
+    return this.http.get<CollectionResponse<Actress>>(this.baseUrl + '/actresses/list', {
+      ...this.refreshHttpOptions(),
+      params,
+    });
+  }
 }

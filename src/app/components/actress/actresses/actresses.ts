@@ -1,9 +1,58 @@
-import { Component } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
+import { Actress } from '../../../models/actress';
+import { ActressService } from '../../../services/actress.service';
+import { environment } from '../../../../environments/environment';
+import { Subscription } from 'rxjs';
+import { CollectionResponse } from '../../../models/blog';
+import { RouterLink } from '@angular/router';
+import { Paginator } from '../../../shared/paginator/paginator';
+import { NgxPaginationModule } from 'ngx-pagination';
+import { ReactiveFormsModule } from '@angular/forms';
 
 @Component({
-  imports: [],
+  imports: [RouterLink, Paginator, NgxPaginationModule, ReactiveFormsModule],
   selector: 'app-actresses',
   styleUrl: './actresses.scss',
   templateUrl: './actresses.html',
 })
-export class Actresses {}
+export class Actresses implements OnInit {
+  readonly actresses = signal<Actress[]>([]);
+  private readonly actressService = inject(ActressService);
+  protected readonly page = signal(1);
+  protected readonly totalItems = signal(0);
+  protected readonly itemsPerPage = 12;
+  protected readonly s3EndPoint = `${environment.s3Url}/${environment.s3Root}/`;
+  private request?: Subscription;
+  protected readonly tilts = [-2.5, 1.8, -1.2, 2.6, -1.8, 1.2, -2.2, 2.2, -1.5, 1.6];
+  protected readonly shapes = [
+    '58% 42% 47% 53% / 52% 46% 54% 48%',
+    '45% 55% 60% 40% / 55% 40% 60% 45%',
+    '62% 38% 44% 56% / 44% 58% 42% 56%',
+    '50% 50% 38% 62% / 60% 44% 56% 40%',
+    '40% 60% 55% 45% / 48% 52% 48% 52%',
+  ];
+  protected readonly tapes = ['#f6b8da', '#c9b2f8', '#f99c55', '#b79cf6'];
+
+  ngOnInit(): void {
+    this.getActresses();
+  }
+
+  private getActresses() {
+    this.request?.unsubscribe();
+
+    this.request = this.actressService
+      .getActresses({ page: this.page(), itemsPerPage: this.itemsPerPage })
+      .subscribe({
+        next: (data: CollectionResponse<Actress>) => {
+          this.actresses.set(data.member);
+          this.totalItems.set(data.totalItems);
+        },
+      });
+  }
+
+  protected onPageChange(page: number) {
+    this.page.set(page);
+    this.getActresses();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}

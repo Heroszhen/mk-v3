@@ -8,7 +8,7 @@ export interface Photo {
 export interface Actress {
   id: string;
   name: string;
-  Photo: Photo;
+  photo: Photo;
 }
 
 export interface Video {
