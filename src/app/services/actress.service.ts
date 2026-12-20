@@ -46,4 +46,11 @@ export class ActressService extends BaseService {
       params,
     });
   }
+
+  getActressesCountry(): Observable<CollectionResponse<string>> {
+    return this.http.get<CollectionResponse<string>>(
+      this.baseUrl + '/actresses/country',
+      this.refreshHttpOptions(),
+    );
+  }
 }

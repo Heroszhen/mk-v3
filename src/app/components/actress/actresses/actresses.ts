@@ -1,13 +1,14 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { Actress } from '../../../models/actress';
 import { ActressService } from '../../../services/actress.service';
 import { environment } from '../../../../environments/environment';
-import { Subscription } from 'rxjs';
+import { debounceTime, distinctUntilChanged, map, Subscription } from 'rxjs';
 import { CollectionResponse } from '../../../models/blog';
 import { RouterLink } from '@angular/router';
 import { Paginator } from '../../../shared/paginator/paginator';
 import { NgxPaginationModule } from 'ngx-pagination';
-import { ReactiveFormsModule } from '@angular/forms';
+import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   imports: [RouterLink, Paginator, NgxPaginationModule, ReactiveFormsModule],
@@ -32,16 +33,39 @@ export class Actresses implements OnInit {
     '40% 60% 55% 45% / 48% 52% 48% 52%',
   ];
   protected readonly tapes = ['#f6b8da', '#c9b2f8', '#f99c55', '#b79cf6'];
+  protected readonly searchForm = inject(FormBuilder).nonNullable.group({
+    name: '',
+    country: '',
+  });
+  protected readonly countries = signal<string[]>([]);
+  private readonly destroyRef = inject(DestroyRef);
 
   ngOnInit(): void {
     this.getActresses();
+    this.getCountries();
+
+    this.searchForm.valueChanges
+      .pipe(debounceTime(600), distinctUntilChanged(), takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => {
+        this.page.set(1);
+        this.getActresses();
+      });
   }
 
   private getActresses() {
     this.request?.unsubscribe();
 
+    const { name, country } = this.searchForm.getRawValue();
+    const params: Record<string, string | number | string[]> = {
+      'search[name]': name.trim(),
+    };
+
+    if (country !== '') {
+      params['country'] = country.trim();
+    }
+
     this.request = this.actressService
-      .getActresses({ page: this.page(), itemsPerPage: this.itemsPerPage })
+      .getActresses({ page: this.page(), itemsPerPage: this.itemsPerPage, ...params })
       .subscribe({
         next: (data: CollectionResponse<Actress>) => {
           this.actresses.set(data.member);
@@ -54,5 +78,16 @@ export class Actresses implements OnInit {
     this.page.set(page);
     this.getActresses();
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  private getCountries() {
+    this.actressService
+      .getActressesCountry()
+      .pipe(map((response: CollectionResponse<string>) => response.member))
+      .subscribe({
+        next: (data: string[]) => {
+          this.countries.set(data);
+        },
+      });
   }
 }
