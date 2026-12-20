@@ -31,16 +31,16 @@
 
   <div class="flex flex-wrap items-center gap-1 text-[15px] font-bold uppercase">
     <a
-      routerLink="/photos"
-      routerLinkActive="text-terracotta"
-      class="px-3.5 py-2.5 text-accent"
-      >Photos</a
-    >
-    <a
       routerLink="/actrices"
       routerLinkActive="text-terracotta"
       class="px-3.5 py-2.5 text-accent"
       >Actrices</a
+    >
+    <a
+      routerLink="/photos"
+      routerLinkActive="text-terracotta"
+      class="px-3.5 py-2.5 text-accent"
+      >Photos</a
     >
     @let currentUser = user()[0];
     @if (currentUser) {
