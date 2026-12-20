@@ -28,11 +28,11 @@
 }
 
 @utility btn-mk {
-  @apply cursor-pointer rounded-full bg-accent px-[25px] py-[15px] font-bold text-white transition enabled:hover:bg-accent/90 disabled:cursor-not-allowed disabled:opacity-50;
+  @apply cursor-pointer rounded-full bg-accent px-5 py-2 font-bold text-white transition enabled:hover:bg-accent/90 disabled:cursor-not-allowed disabled:opacity-50;
 }
 
 @utility btn-mk-outline {
-  @apply cursor-pointer rounded-full border-2 border-accent px-5 py-2 text-accent uppercase transition hover:bg-accent hover:text-white;
+  @apply cursor-pointer rounded-full border-2 border-accent px-5 py-2 text-accent transition hover:bg-accent hover:text-white;
 }
 
 @utility main-section {

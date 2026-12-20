@@ -85,9 +85,7 @@ export class Videos implements OnInit {
       params['categoryIds[]'] = categories;
     }
 
-    this.storeService.videoFilter$.next([
-      { page: this.page(), ...this.searchForm.getRawValue() },
-    ]);
+    this.storeService.videoFilter$.next([{ page: this.page(), ...this.searchForm.getRawValue() }]);
 
     this.request = this.actressService
       .getVideos({ page: this.page(), itemsPerPage: this.itemsPerPage, ...params })

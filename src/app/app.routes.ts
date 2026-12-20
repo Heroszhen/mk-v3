@@ -9,6 +9,7 @@ import { Videos } from './components/actress/videos/videos';
 import { Logup } from './components/logup/logup';
 import { guestGuard } from './guards/guest.guard';
 import { Actresses } from './components/actress/actresses/actresses';
+import { Actress } from './components/actress/actress/actress';
 
 export const routes: Routes = [
   {
@@ -42,8 +43,12 @@ export const routes: Routes = [
     component: Video,
   },
   {
-    path: 'actrice/:id',
+    path: 'actrices',
     component: Actresses,
+  },
+  {
+    path: 'actrice/:id',
+    component: Actress,
   },
   {
     path: '**',
