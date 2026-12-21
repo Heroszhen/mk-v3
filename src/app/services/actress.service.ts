@@ -53,4 +53,11 @@ export class ActressService extends BaseService {
       this.refreshHttpOptions(),
     );
   }
+
+  getActress(actressId: string): Observable<Actress> {
+    return this.http.get<Actress>(
+      this.baseUrl + '/actresses/' + actressId,
+      this.refreshHttpOptions(),
+    );
+  }
 }

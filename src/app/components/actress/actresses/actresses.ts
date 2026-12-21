@@ -37,6 +37,7 @@ export class Actresses implements OnInit {
   protected readonly searchForm = inject(FormBuilder).nonNullable.group({
     name: '',
     country: '',
+    sort: '',
   });
   protected readonly countries = signal<string[]>([]);
   private readonly destroyRef = inject(DestroyRef);
@@ -58,13 +59,17 @@ export class Actresses implements OnInit {
     this.request?.unsubscribe();
     this.storeService.loader2Message$.next(['Recherche en cours']);
 
-    const { name, country } = this.searchForm.getRawValue();
+    const { name, country, sort } = this.searchForm.getRawValue();
     const params: Record<string, string | number | string[]> = {
       'search[name]': name.trim(),
     };
 
     if (country !== '') {
       params['country'] = country.trim();
+    }
+
+    if (sort !== '') {
+      params['order[name]'] = sort;
     }
 
     this.request = this.actressService
