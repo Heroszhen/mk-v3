@@ -16,6 +16,7 @@ export class Actress implements OnInit {
   private readonly actressService = inject(ActressService);
   readonly actress = signal<ActressDetail | null>(null);
   protected readonly s3EndPoint = `${environment.s3Url}/${environment.s3Root}/`;
+  protected readonly detailSection = signal<number>(1);
 
   ngOnInit() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
