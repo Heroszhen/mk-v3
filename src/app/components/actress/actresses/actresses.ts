@@ -2,13 +2,14 @@ import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { Actress } from '../../../models/actress';
 import { ActressService } from '../../../services/actress.service';
 import { environment } from '../../../../environments/environment';
-import { debounceTime, distinctUntilChanged, map, Subscription } from 'rxjs';
+import { debounceTime, distinctUntilChanged, finalize, map, Subscription } from 'rxjs';
 import { CollectionResponse } from '../../../models/blog';
 import { RouterLink } from '@angular/router';
 import { Paginator } from '../../../shared/paginator/paginator';
 import { NgxPaginationModule } from 'ngx-pagination';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { StoreService } from '../../../services/store.service';
 
 @Component({
   imports: [RouterLink, Paginator, NgxPaginationModule, ReactiveFormsModule],
@@ -39,6 +40,7 @@ export class Actresses implements OnInit {
   });
   protected readonly countries = signal<string[]>([]);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly storeService = inject(StoreService);
 
   ngOnInit(): void {
     this.getActresses();
@@ -54,6 +56,7 @@ export class Actresses implements OnInit {
 
   private getActresses() {
     this.request?.unsubscribe();
+    this.storeService.loader2Message$.next(['Recherche en cours']);
 
     const { name, country } = this.searchForm.getRawValue();
     const params: Record<string, string | number | string[]> = {
@@ -66,6 +69,7 @@ export class Actresses implements OnInit {
 
     this.request = this.actressService
       .getActresses({ page: this.page(), itemsPerPage: this.itemsPerPage, ...params })
+      .pipe(finalize(() => this.storeService.loader2Message$.next([null])))
       .subscribe({
         next: (data: CollectionResponse<Actress>) => {
           this.actresses.set(data.member);

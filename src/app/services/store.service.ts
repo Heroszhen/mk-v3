@@ -11,6 +11,7 @@ export class StoreService {
   readonly loaderMessage$ = new BehaviorSubject<[string | null]>([null]);
   readonly blogArticleFilter$ = new BehaviorSubject<[ArticleFilter | null]>([null]);
   readonly videoFilter$ = new BehaviorSubject<[VideoFilter | null]>([null]);
+  readonly loader2Message$ = new BehaviorSubject<[string | null]>([null]);
 
   isAdmin(): boolean {
     const user = this.user$.getValue()[0];

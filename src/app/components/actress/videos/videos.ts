@@ -9,7 +9,7 @@ import { NgxPaginationModule } from 'ngx-pagination';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { StoreService } from '../../../services/store.service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { debounceTime, distinctUntilChanged, map, Subscription } from 'rxjs';
+import { debounceTime, distinctUntilChanged, finalize, map, Subscription } from 'rxjs';
 
 @Component({
   imports: [RouterLink, Paginator, NgxPaginationModule, ReactiveFormsModule],
@@ -71,6 +71,7 @@ export class Videos implements OnInit {
 
   private getVideos() {
     this.request?.unsubscribe();
+    this.storeService.loader2Message$.next(['Recherche en cours']);
 
     const { title, actress, categories } = this.searchForm.getRawValue();
     const params: Record<string, string | number | string[]> = {
@@ -89,6 +90,7 @@ export class Videos implements OnInit {
 
     this.request = this.actressService
       .getVideos({ page: this.page(), itemsPerPage: this.itemsPerPage, ...params })
+      .pipe(finalize(() => this.storeService.loader2Message$.next([null])))
       .subscribe({
         next: (data: CollectionResponse<Video>) => {
           this.videos.set(data.member);

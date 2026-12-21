@@ -8,3 +8,8 @@
 @if (message) {
   <app-loader [message]="message" />
 }
+
+@let message2 = loader2Message()[0];
+@if (message2) {
+  <app-loader2 [message]="message2" />
+}
