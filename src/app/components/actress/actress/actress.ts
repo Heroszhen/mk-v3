@@ -4,9 +4,10 @@ import { ActressService } from '../../../services/actress.service';
 import { ActressDetail } from '../../../models/actress';
 import { BlobBanner } from '../../../shared/blob-banner/blob-banner';
 import { environment } from '../../../../environments/environment';
+import { NgxMasonryModule, NgxMasonryOptions } from 'ngx-masonry';
 
 @Component({
-  imports: [BlobBanner, RouterLink],
+  imports: [BlobBanner, RouterLink, NgxMasonryModule],
   selector: 'app-actress',
   styleUrl: './actress.scss',
   templateUrl: './actress.html',
@@ -17,6 +18,10 @@ export class Actress implements OnInit {
   readonly actress = signal<ActressDetail | null>(null);
   protected readonly s3EndPoint = `${environment.s3Url}/${environment.s3Root}/`;
   protected readonly detailSection = signal<number>(1);
+  readonly masonryOptions: NgxMasonryOptions = {
+    resize: true,
+    initLayout: true,
+  };
 
   ngOnInit() {
     window.scrollTo({ top: 0, behavior: 'smooth' });

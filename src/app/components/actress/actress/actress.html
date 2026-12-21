@@ -56,7 +56,21 @@
       </div>
 
       @if (detailSection() === 1) {
-        <section></section>
+        <section>
+          <ngx-masonry [options]="masonryOptions">
+            @for (photo of data.images; track photo) {
+              <div
+                ngxMasonryItem
+                class="w-1/2 p-2 md:w-1/3 lg:w-1/4">
+                <div class="wrap">
+                  <img
+                    [src]="s3EndPoint + photo"
+                    alt="" />
+                </div>
+              </div>
+            }
+          </ngx-masonry>
+        </section>
       }
 
       @if (detailSection() === 2) {
