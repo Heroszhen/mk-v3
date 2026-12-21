@@ -11,6 +11,17 @@ export interface Actress {
   photo: Photo;
 }
 
+export interface ActressDetail {
+  id: string;
+  name: string;
+  country: string;
+  birthday: string | null;
+  description: string | null;
+  photo: string;
+  images: string[];
+  videos: Video[];
+}
+
 export interface Video {
   id: string;
   title: string;

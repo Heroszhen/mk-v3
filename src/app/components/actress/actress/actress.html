@@ -1,1 +1,44 @@
-<p>actress works!</p>
+@let data = actress();
+<section>
+  <app-blob-banner [height]="200" />
+</section>
+<section class="main-section">
+  @if (data !== null) {
+    <div class="container mx-auto max-w-[1100px]">
+      <div class="mb-5 flex flex-wrap">
+        <div class="w-full md:w-1/3 lg:w-1/4">
+          <div
+            class="relative -mt-[150px] rounded-3xl border-8 border-white shadow-[0_18px_40px_rgba(46,37,71,0.18)]">
+            <img
+              alt=""
+              class="rounded-3xl"
+              [src]="s3EndPoint + data.photo" />
+          </div>
+        </div>
+        <div class="mt-5 w-full md:mt-0 md:w-2/3 md:pl-10 lg:w-3/4">
+          <div>
+            <a
+              routerLink="/actrices"
+              class="mb-4 inline-block font-bold text-accent"
+              >← Toutes les actrices</a
+            >
+          </div>
+          <h1 class="baloo text-[56px] font-bold text-accent">{{ data.name }}</h1>
+          <div class="inline-block rounded-2xl bg-white px-[14px] py-[4px] text-[14px] font-bold">
+            {{ data.country }}
+          </div>
+        </div>
+      </div>
+
+      @if (data.description) {
+        <div class="mb-5 rounded-2xl bg-white p-5 md:p-[24px]">
+          <div
+            class="prose max-w-full wrap-break-word"
+            [innerHTML]="data.description"></div>
+        </div>
+      }
+
+      <div class="flex flex-wrap"></div>
+    </div>
+  }
+</section>

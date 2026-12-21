@@ -1,10 +1,12 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { ActressService } from '../../../services/actress.service';
-import { Actress as ActressActress } from '../../../models/actress';
+import { ActressDetail } from '../../../models/actress';
+import { BlobBanner } from '../../../shared/blob-banner/blob-banner';
+import { environment } from '../../../../environments/environment';
 
 @Component({
-  imports: [],
+  imports: [BlobBanner, RouterLink],
   selector: 'app-actress',
   styleUrl: './actress.scss',
   templateUrl: './actress.html',
@@ -12,14 +14,15 @@ import { Actress as ActressActress } from '../../../models/actress';
 export class Actress implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly actressService = inject(ActressService);
-  readonly actress = signal<ActressActress | null>(null);
+  readonly actress = signal<ActressDetail | null>(null);
+  protected readonly s3EndPoint = `${environment.s3Url}/${environment.s3Root}/`;
 
   ngOnInit() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
     const id = this.route.snapshot.paramMap.get('id');
     if (id) {
       this.actressService.getActress(id).subscribe({
-        next: (data: ActressActress) => {
+        next: (data: ActressDetail) => {
           this.actress.set(data);
         },
       });
