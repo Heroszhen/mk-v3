@@ -30,6 +30,7 @@ export class Video implements OnInit, AfterViewInit {
   protected readonly videoTypeExterne = 'extern';
 
   ngOnInit() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
     const id = this.route.snapshot.paramMap.get('id');
     if (id) {
       this.actressService.getVideo(id).subscribe({
