@@ -1,7 +1,7 @@
 import { Service } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
 import { Article, ArticleFilter, User, UserRole } from '../models/blog';
-import { Video, VideoFilter } from '../models/actress';
+import { ActressFilter, Video, VideoFilter } from '../models/actress';
 
 @Service()
 export class StoreService {
@@ -11,6 +11,7 @@ export class StoreService {
   readonly loaderMessage$ = new BehaviorSubject<[string | null]>([null]);
   readonly blogArticleFilter$ = new BehaviorSubject<[ArticleFilter | null]>([null]);
   readonly videoFilter$ = new BehaviorSubject<[VideoFilter | null]>([null]);
+  readonly actressFilter$ = new BehaviorSubject<[ActressFilter | null]>([null]);
   readonly loader2Message$ = new BehaviorSubject<[string | null]>([null]);
 
   isAdmin(): boolean {

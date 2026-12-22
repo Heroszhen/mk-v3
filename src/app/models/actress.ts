@@ -44,3 +44,9 @@ export interface VideoFilter extends SearchFilter {
   actress: string;
   categories: string[];
 }
+
+export interface ActressFilter extends SearchFilter {
+  name: string;
+  country: string;
+  sort: string;
+}

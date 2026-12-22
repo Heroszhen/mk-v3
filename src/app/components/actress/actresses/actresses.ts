@@ -1,5 +1,5 @@
 import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
-import { Actress } from '../../../models/actress';
+import { Actress, ActressFilter } from '../../../models/actress';
 import { ActressService } from '../../../services/actress.service';
 import { environment } from '../../../../environments/environment';
 import { debounceTime, distinctUntilChanged, finalize, map, Subscription } from 'rxjs';
@@ -44,6 +44,16 @@ export class Actresses implements OnInit {
   private readonly storeService = inject(StoreService);
 
   ngOnInit(): void {
+    const searchFilter: ActressFilter | null = this.storeService.actressFilter$.getValue()[0];
+    if (searchFilter !== null) {
+      this.page.set(searchFilter.page);
+      this.searchForm.patchValue({
+        name: searchFilter.name,
+        country: searchFilter.country,
+        sort: searchFilter.sort,
+      });
+    }
+
     this.getActresses();
     this.getCountries();
 
@@ -71,6 +81,10 @@ export class Actresses implements OnInit {
     if (sort !== '') {
       params['order[name]'] = sort;
     }
+
+    this.storeService.actressFilter$.next([
+      { page: this.page(), ...this.searchForm.getRawValue() },
+    ]);
 
     this.request = this.actressService
       .getActresses({ page: this.page(), itemsPerPage: this.itemsPerPage, ...params })
