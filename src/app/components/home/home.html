@@ -73,20 +73,7 @@
     <div class="flex flex-wrap justify-center">
       @for (video of videos(); track video.id) {
         <div class="w-full min-w-[200px] p-[10px] perspective-distant md:w-1/2 lg:w-1/4">
-          <a
-            class="block rounded-xl bg-white transition duration-300 hover:-rotate-x-9 hover:rotate-y-4 hover:shadow-xl"
-            [routerLink]="['/video', video.id]">
-            <div class="mb-5">
-              <img
-                alt=""
-                class="rounded-xl"
-                [src]="s3EndPoint + video.photo.name" />
-            </div>
-            <div class="p-[18px] wrap-break-word">
-              <div class="mb-2 text-[20px] font-bold">{{ video.title }}</div>
-              <span class="text-slate-purple">{{ video.actress.name }}</span>
-            </div>
-          </a>
+          <app-video-card [video]="video" />
         </div>
       }
     </div>

@@ -10,9 +10,10 @@ import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { StoreService } from '../../../services/store.service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { debounceTime, distinctUntilChanged, finalize, map, Subscription } from 'rxjs';
+import { VideoCard } from '../../../shared/video-card/video-card';
 
 @Component({
-  imports: [RouterLink, Paginator, NgxPaginationModule, ReactiveFormsModule],
+  imports: [RouterLink, Paginator, NgxPaginationModule, ReactiveFormsModule, VideoCard],
   selector: 'app-videos',
   styleUrl: './videos.scss',
   templateUrl: './videos.html',

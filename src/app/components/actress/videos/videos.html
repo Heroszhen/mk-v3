@@ -57,26 +57,7 @@
         track video.id
       ) {
         <div class="mb-3 w-full p-3 sm:w-1/2 md:w-1/3 lg:w-1/4">
-          <a
-            class="block rounded-2xl bg-white transition duration-300 hover:-translate-y-1 hover:shadow-xl"
-            [routerLink]="['/video', video.id]">
-            <div>
-              <img
-                alt=""
-                class="rounded-2xl"
-                [src]="s3EndPoint + video.photo.name" />
-            </div>
-            <div class="p-[14px] pb-[18px]">
-              <div
-                class="truncate text-[19px] font-bold"
-                [title]="video.title">
-                {{ video.title }}
-              </div>
-              <div class="text-[14px] text-slate-purple">
-                {{ video.actress.name }}
-              </div>
-            </div>
-          </a>
+          <app-video-card [video]="video" />
         </div>
       }
     </div>

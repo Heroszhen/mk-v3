@@ -9,9 +9,10 @@ import { StoreService } from '../../services/store.service';
 import { ActressService } from '../../services/actress.service';
 import { Video } from '../../models/actress';
 import { environment } from '../../../environments/environment';
+import { VideoCard } from '../../shared/video-card/video-card';
 
 @Component({
-  imports: [BlobBanner, RouterLink, DatePipe],
+  imports: [BlobBanner, RouterLink, DatePipe, VideoCard],
   selector: 'app-home',
   styleUrl: './home.scss',
   templateUrl: './home.html',

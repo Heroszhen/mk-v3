@@ -1,0 +1,23 @@
+@let data = video();
+<div class="perspective-distant">
+  <a
+    class="block rounded-xl bg-white transition duration-300 hover:-rotate-x-9 hover:rotate-y-4 hover:shadow-xl"
+    [routerLink]="['/video', data.id]">
+    <div>
+      <img
+        alt=""
+        class="rounded-2xl"
+        [src]="s3EndPoint + data.photo.name" />
+    </div>
+    <div class="p-[14px] pb-[18px]">
+      <div
+        class="truncate text-[19px] font-bold"
+        [title]="data.title">
+        {{ data.title }}
+      </div>
+      <div class="text-[14px] text-slate-purple">
+        {{ data.actress.name }}
+      </div>
+    </div>
+  </a>
+</div>
