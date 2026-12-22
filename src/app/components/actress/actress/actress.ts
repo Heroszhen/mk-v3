@@ -5,9 +5,10 @@ import { ActressDetail } from '../../../models/actress';
 import { BlobBanner } from '../../../shared/blob-banner/blob-banner';
 import { environment } from '../../../../environments/environment';
 import { NgxMasonryModule, NgxMasonryOptions } from 'ngx-masonry';
+import { ImagePlayer } from '../../../shared/image-player/image-player';
 
 @Component({
-  imports: [BlobBanner, RouterLink, NgxMasonryModule],
+  imports: [BlobBanner, RouterLink, NgxMasonryModule, ImagePlayer],
   selector: 'app-actress',
   styleUrl: './actress.scss',
   templateUrl: './actress.html',
@@ -22,6 +23,7 @@ export class Actress implements OnInit {
     resize: true,
     initLayout: true,
   };
+  protected readonly bigImages = signal<string[]>([]);
 
   ngOnInit() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -32,6 +34,14 @@ export class Actress implements OnInit {
           this.actress.set(data);
         },
       });
+    }
+  }
+
+  toggleBigImage(event: string[] | null) {
+    if (event === null) {
+      this.bigImages.set([]);
+    } else {
+      this.bigImages.set(event);
     }
   }
 }

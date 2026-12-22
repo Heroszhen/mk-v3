@@ -38,21 +38,33 @@
         </div>
       }
 
-      <div class="tabs-mk mb-5">
-        <button
-          type="button"
-          class="tab-mk w-1/2"
-          [class.active]="detailSection() === 1"
-          (click)="detailSection.set(1)">
-          Photos
-        </button>
-        <button
-          type="button"
-          class="tab-mk w-1/2"
-          [class.active]="detailSection() === 2"
-          (click)="detailSection.set(2)">
-          Vidéos
-        </button>
+      <div class="mb-5 flex items-center justify-between">
+        <div class="tabs-mk">
+          <button
+            type="button"
+            class="tab-mk w-1/2"
+            [class.active]="detailSection() === 1"
+            (click)="detailSection.set(1)">
+            Photos
+          </button>
+          <button
+            type="button"
+            class="tab-mk w-1/2"
+            [class.active]="detailSection() === 2"
+            (click)="detailSection.set(2)">
+            Vidéos
+          </button>
+        </div>
+
+        @if (detailSection() === 1) {
+          <button
+            type="button"
+            class="btn-mk"
+            (click)="toggleBigImage(data.images)">
+            <i class="bi bi-play-fill"></i>
+            Diaporama
+          </button>
+        }
       </div>
 
       @if (detailSection() === 1) {
@@ -79,3 +91,9 @@
     </div>
   }
 </section>
+
+@if (data !== null && bigImages().length !== 0) {
+  <app-image-player
+    [images]="bigImages()"
+    (closed)="toggleBigImage($event)" />
+}
