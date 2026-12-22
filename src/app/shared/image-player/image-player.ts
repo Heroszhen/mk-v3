@@ -8,5 +8,5 @@ import { Component, input, output } from '@angular/core';
 })
 export class ImagePlayer {
   readonly images = input.required<string[]>();
-  readonly closed = output<void>();
+  readonly closed = output<null>();
 }
