@@ -27,6 +27,7 @@
     "ngx-masonry": "^14.0.1",
     "ngx-pagination": "^6.0.3",
     "rxjs": "~7.8.0",
+    "swiper": "^14.5.0",
     "tslib": "^2.3.0"
   },
   "devDependencies": {

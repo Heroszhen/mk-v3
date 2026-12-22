@@ -1,8 +1,26 @@
 <section class="fixed top-0 left-0 z-100 h-full w-full bg-ink/86 backdrop-blur-[6px]">
   <button
     type="button"
-    class="fixed top-5 right-5 flex size-[48px] cursor-pointer items-center justify-center rounded-full bg-white text-[20px] font-bold text-accent"
+    class="fixed top-5 right-5 z-100 flex size-[48px] cursor-pointer items-center justify-center rounded-full bg-white text-[20px] font-bold text-accent"
     (click)="closed.emit(null)">
     X
   </button>
+
+  <swiper-container
+    space-between="10"
+    slides-per-view="1"
+    loop="true"
+    zoom="true"
+    navigation="true"
+    class="h-screen">
+    @for (url of images(); track $index) {
+      <swiper-slide class="flex items-center justify-center">
+        <div class="swiper-zoom-container">
+          <img
+            [src]="url"
+            alt="" />
+        </div>
+      </swiper-slide>
+    }
+  </swiper-container>
 </section>

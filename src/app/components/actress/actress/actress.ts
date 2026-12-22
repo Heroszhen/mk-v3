@@ -6,9 +6,10 @@ import { BlobBanner } from '../../../shared/blob-banner/blob-banner';
 import { environment } from '../../../../environments/environment';
 import { NgxMasonryModule, NgxMasonryOptions } from 'ngx-masonry';
 import { ImagePlayer } from '../../../shared/image-player/image-player';
+import { SafePipe } from '../../../pipes/safe.pipe';
 
 @Component({
-  imports: [BlobBanner, RouterLink, NgxMasonryModule, ImagePlayer],
+  imports: [BlobBanner, RouterLink, NgxMasonryModule, ImagePlayer, SafePipe],
   selector: 'app-actress',
   styleUrl: './actress.scss',
   templateUrl: './actress.html',
@@ -41,7 +42,7 @@ export class Actress implements OnInit {
     if (event === null) {
       this.bigImages.set([]);
     } else {
-      this.bigImages.set(event);
+      this.bigImages.set(event.map((url) => this.s3EndPoint + url));
     }
   }
 }

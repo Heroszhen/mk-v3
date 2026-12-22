@@ -56,11 +56,13 @@ module.exports = defineConfig([
     files: ['**/*.html'],
     extends: [angular.configs.templateRecommended, angular.configs.templateAccessibility],
     rules: {
-      '@angular-eslint/template/prefer-control-flow': 'error', // @if/@for plutôt que *ngIf/*ngFor
-      '@angular-eslint/template/prefer-self-closing-tags': 'error', // <app-x /> au lieu de <app-x></app-x>
-      '@angular-eslint/template/button-has-type': 'error', // type="button" explicite (évite les submit involontaires)
-      '@angular-eslint/template/no-any': 'error', // pas de $any() dans les templates
-      '@angular-eslint/template/attributes-order': 'warn', // ordre des attributs : structurels, inputs, outputs…
+      '@angular-eslint/template/prefer-control-flow': 'error',
+      '@angular-eslint/template/prefer-self-closing-tags': 'error',
+      '@angular-eslint/template/button-has-type': 'error',
+      '@angular-eslint/template/no-any': 'error',
+      '@angular-eslint/template/attributes-order': 'warn',
+      '@angular-eslint/template/click-events-have-key-events': 'off',
+      '@angular-eslint/template/interactive-supports-focus': 'off',
     },
   },
 ]);

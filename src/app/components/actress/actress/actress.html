@@ -34,7 +34,7 @@
         <div class="mb-5 rounded-2xl bg-white p-5 md:p-[24px]">
           <div
             class="prose max-w-full wrap-break-word"
-            [innerHTML]="data.description"></div>
+            [innerHTML]="data.description | safe: 'html'"></div>
         </div>
       }
 
@@ -77,7 +77,8 @@
                 <div class="wrap">
                   <img
                     [src]="s3EndPoint + photo"
-                    alt="" />
+                    alt=""
+                    (click)="toggleBigImage([photo])" />
                 </div>
               </div>
             }
