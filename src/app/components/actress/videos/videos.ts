@@ -3,7 +3,6 @@ import { Actress, Category, Video, VideoFilter } from '../../../models/actress';
 import { ActressService } from '../../../services/actress.service';
 import { CollectionResponse, User, UserRole } from '../../../models/blog';
 import { environment } from '../../../../environments/environment';
-import { RouterLink } from '@angular/router';
 import { Paginator } from '../../../shared/paginator/paginator';
 import { NgxPaginationModule } from 'ngx-pagination';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
@@ -13,7 +12,7 @@ import { debounceTime, distinctUntilChanged, finalize, map, Subscription } from 
 import { VideoCard } from '../../../shared/video-card/video-card';
 
 @Component({
-  imports: [RouterLink, Paginator, NgxPaginationModule, ReactiveFormsModule, VideoCard],
+  imports: [Paginator, NgxPaginationModule, ReactiveFormsModule, VideoCard],
   selector: 'app-videos',
   styleUrl: './videos.scss',
   templateUrl: './videos.html',

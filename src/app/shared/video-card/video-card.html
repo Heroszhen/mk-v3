@@ -16,7 +16,7 @@
         {{ data.title }}
       </div>
       <div class="text-[14px] text-slate-purple">
-        {{ data.actress.name }}
+        {{ data.actress?.name ?? '' }}
       </div>
     </div>
   </a>

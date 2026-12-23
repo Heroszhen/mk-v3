@@ -7,9 +7,10 @@ import { environment } from '../../../../environments/environment';
 import { NgxMasonryModule, NgxMasonryOptions } from 'ngx-masonry';
 import { ImagePlayer } from '../../../shared/image-player/image-player';
 import { SafePipe } from '../../../pipes/safe.pipe';
+import { VideoCard } from '../../../shared/video-card/video-card';
 
 @Component({
-  imports: [BlobBanner, RouterLink, NgxMasonryModule, ImagePlayer, SafePipe],
+  imports: [BlobBanner, RouterLink, NgxMasonryModule, ImagePlayer, SafePipe, VideoCard],
   selector: 'app-actress',
   styleUrl: './actress.scss',
   templateUrl: './actress.html',
