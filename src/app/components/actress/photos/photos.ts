@@ -7,9 +7,10 @@ import { NgxMasonryModule, NgxMasonryOptions } from 'ngx-masonry';
 import { Paginator } from '../../../shared/paginator/paginator';
 import { NgxPaginationModule } from 'ngx-pagination';
 import { ReactiveFormsModule } from '@angular/forms';
+import { ImagePlayer } from '../../../shared/image-player/image-player';
 
 @Component({
-  imports: [NgxMasonryModule, Paginator, NgxPaginationModule, ReactiveFormsModule],
+  imports: [NgxMasonryModule, Paginator, NgxPaginationModule, ReactiveFormsModule, ImagePlayer],
   selector: 'app-photos',
   styleUrl: './photos.scss',
   templateUrl: './photos.html',
@@ -25,6 +26,7 @@ export class Photos implements OnInit {
     resize: true,
     initLayout: true,
   };
+  protected readonly bigImages = signal<string[]>([]);
 
   ngOnInit() {
     this.getPhotos();
@@ -48,5 +50,13 @@ export class Photos implements OnInit {
     this.page.set(page);
     this.getPhotos();
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  toggleBigImage(event: string[] | null) {
+    if (event === null) {
+      this.bigImages.set([]);
+    } else {
+      this.bigImages.set(event.map((url) => this.s3EndPoint + url));
+    }
   }
 }
