@@ -22,6 +22,12 @@ export interface ActressDetail {
   videos: Video[];
 }
 
+export interface ActressPhoto {
+  id: string;
+  actress: Actress;
+  photo: Photo;
+}
+
 export interface Video {
   id: string;
   title: string;

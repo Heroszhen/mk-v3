@@ -1,9 +1,52 @@
-import { Component } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
+import { ActressService } from '../../../services/actress.service';
+import { ActressPhoto } from '../../../models/actress';
+import { CollectionResponse } from '../../../models/blog';
+import { environment } from '../../../../environments/environment';
+import { NgxMasonryModule, NgxMasonryOptions } from 'ngx-masonry';
+import { Paginator } from '../../../shared/paginator/paginator';
+import { NgxPaginationModule } from 'ngx-pagination';
+import { ReactiveFormsModule } from '@angular/forms';
 
 @Component({
-  imports: [],
+  imports: [NgxMasonryModule, Paginator, NgxPaginationModule, ReactiveFormsModule],
   selector: 'app-photos',
   styleUrl: './photos.scss',
   templateUrl: './photos.html',
 })
-export class Photos {}
+export class Photos implements OnInit {
+  private readonly actressService = inject(ActressService);
+  protected readonly page = signal(1);
+  protected readonly totalItems = signal(0);
+  protected readonly itemsPerPage = 16;
+  protected readonly s3EndPoint = `${environment.s3Url}/${environment.s3Root}/`;
+  protected readonly photos = signal<ActressPhoto[]>([]);
+  readonly masonryOptions: NgxMasonryOptions = {
+    resize: true,
+    initLayout: true,
+  };
+
+  ngOnInit() {
+    this.getPhotos();
+  }
+
+  private getPhotos() {
+    const params: Record<string, string | number | string[]> = {};
+
+    this.photos.set([]);
+    this.actressService
+      .getActressPhotos({ page: this.page(), itemsPerPage: this.itemsPerPage, ...params })
+      .subscribe({
+        next: (data: CollectionResponse<ActressPhoto>) => {
+          this.photos.set(data.member);
+          this.totalItems.set(data.totalItems);
+        },
+      });
+  }
+
+  protected onPageChange(page: number) {
+    this.page.set(page);
+    this.getPhotos();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}

@@ -10,6 +10,7 @@ import { Logup } from './components/logup/logup';
 import { guestGuard } from './guards/guest.guard';
 import { Actresses } from './components/actress/actresses/actresses';
 import { Actress } from './components/actress/actress/actress';
+import { Photos } from './components/actress/photos/photos';
 
 export const routes: Routes = [
   {
@@ -49,6 +50,10 @@ export const routes: Routes = [
   {
     path: 'actrice/:id',
     component: Actress,
+  },
+  {
+    path: 'photos',
+    component: Photos,
   },
   {
     path: '**',

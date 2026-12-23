@@ -2,7 +2,7 @@ import { inject, Service } from '@angular/core';
 import { BaseService } from './base.service';
 import { Observable } from 'rxjs';
 import { CollectionResponse } from '../models/blog';
-import { Actress, ActressDetail, Category, Video } from '../models/actress';
+import { Actress, ActressDetail, ActressPhoto, Category, Video } from '../models/actress';
 import { StoreService } from './store.service';
 
 @Service()
@@ -59,5 +59,16 @@ export class ActressService extends BaseService {
       this.baseUrl + '/actresses/' + actressId,
       this.refreshHttpOptions(),
     );
+  }
+
+  getActressPhotos(
+    params: Record<string, string | boolean | string[] | number> = {},
+  ): Observable<CollectionResponse<ActressPhoto>> {
+    const route = (this.storeService.isAdmin() ? '/admin' : '') + '/actress_photos';
+
+    return this.http.get<CollectionResponse<ActressPhoto>>(this.baseUrl + route, {
+      ...this.refreshHttpOptions(),
+      params,
+    });
   }
 }
