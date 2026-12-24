@@ -32,7 +32,7 @@ export class ActressService extends BaseService {
   }
 
   getCategories(): Observable<CollectionResponse<Category>> {
-    return this.http.get<CollectionResponse<Actress>>(
+    return this.http.get<CollectionResponse<Category>>(
       this.baseUrl + '/categories',
       this.refreshHttpOptions(),
     );

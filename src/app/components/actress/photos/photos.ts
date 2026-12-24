@@ -7,6 +7,7 @@ import { NgxMasonryModule, NgxMasonryOptions } from 'ngx-masonry';
 import { Paginator } from '../../../shared/paginator/paginator';
 import { NgxPaginationModule } from 'ngx-pagination';
 import { ImagePlayer } from '../../../shared/image-player/image-player';
+import { Subscription } from 'rxjs';
 
 @Component({
   imports: [NgxMasonryModule, Paginator, NgxPaginationModule, ImagePlayer],
@@ -26,16 +27,19 @@ export class Photos implements OnInit {
     initLayout: true,
   };
   protected readonly bigImages = signal<string[]>([]);
+  private request?: Subscription;
 
   ngOnInit() {
     this.getPhotos();
   }
 
   private getPhotos() {
+    this.request?.unsubscribe();
+
     const params: Record<string, string | number | string[]> = {};
 
     this.photos.set([]);
-    this.actressService
+    this.request = this.actressService
       .getActressPhotos({ page: this.page(), itemsPerPage: this.itemsPerPage, ...params })
       .subscribe({
         next: (data: CollectionResponse<ActressPhoto>) => {
