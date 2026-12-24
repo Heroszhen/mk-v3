@@ -51,3 +51,7 @@
     @apply cursor-pointer rounded-4xl px-[26px] py-[10px] transition [&.active]:bg-accent [&.active]:text-white;
   }
 }
+
+@utility wrap-image-mk {
+  @apply aspect-16/9 w-full overflow-hidden [&:hover>img]:absolute;
+}

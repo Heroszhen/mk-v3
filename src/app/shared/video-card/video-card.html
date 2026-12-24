@@ -1,9 +1,9 @@
 @let data = video();
-<div class="perspective-distant">
+<div class="relative perspective-distant hover:z-10">
   <a
     class="block rounded-xl bg-white transition duration-300 hover:-rotate-x-9 hover:rotate-y-4 hover:shadow-xl"
     [routerLink]="['/video', data.id]">
-    <div>
+    <div class="wrap-image-mk">
       <img
         alt=""
         class="rounded-2xl"
