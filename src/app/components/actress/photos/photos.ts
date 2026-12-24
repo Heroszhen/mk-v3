@@ -6,11 +6,10 @@ import { environment } from '../../../../environments/environment';
 import { NgxMasonryModule, NgxMasonryOptions } from 'ngx-masonry';
 import { Paginator } from '../../../shared/paginator/paginator';
 import { NgxPaginationModule } from 'ngx-pagination';
-import { ReactiveFormsModule } from '@angular/forms';
 import { ImagePlayer } from '../../../shared/image-player/image-player';
 
 @Component({
-  imports: [NgxMasonryModule, Paginator, NgxPaginationModule, ReactiveFormsModule, ImagePlayer],
+  imports: [NgxMasonryModule, Paginator, NgxPaginationModule, ImagePlayer],
   selector: 'app-photos',
   styleUrl: './photos.scss',
   templateUrl: './photos.html',
