@@ -8,7 +8,7 @@
         ><span aria-hidden="true">←</span> Retour au blog</a
       >
     </div>
-    <h1 class="baloo text-[50px] font-bold text-accent">{{ data?.title ?? '' }}</h1>
+    <h1 class="baloo text-[50px] font-bold text-accent wrap-break-word">{{ data?.title ?? '' }}</h1>
     @if (data !== null) {
       <div class="mb-7 text-[14px] text-slate-purple">
         {{ data.createdAt | date: 'dd/MM/yyyy' }}

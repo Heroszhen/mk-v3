@@ -70,9 +70,9 @@
 <section class="bg-cream px-[40px] py-[70px]">
   <h2 class="mb-[36px] text-center baloo text-[52px] text-accent">Dernières vidéos</h2>
   <div class="container mx-auto mb-[25px]">
-    <div class="flex flex-wrap justify-center">
+    <div class="flex flex-wrap">
       @for (video of videos(); track video.id) {
-        <div class="w-full min-w-[200px] p-[10px] perspective-distant md:w-1/2 lg:w-1/4">
+        <div class="w-full min-w-[200px] p-[10px] md:w-1/2 lg:w-1/4">
           <app-video-card [video]="video" />
         </div>
       }

@@ -6,7 +6,7 @@ import { NgxPaginationModule } from 'ngx-pagination';
 import { RouterLink } from '@angular/router';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { DatePipe } from '@angular/common';
-import { debounceTime, distinctUntilChanged, map } from 'rxjs';
+import { debounceTime, distinctUntilChanged, finalize, map, Subscription } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { StoreService } from '../../../services/store.service';
 
@@ -29,6 +29,7 @@ export class Blog implements OnInit {
   });
   protected readonly destroyRef = inject(DestroyRef);
   protected readonly storeService = inject(StoreService);
+  private request?: Subscription;
 
   constructor() {
     effect(() => {
@@ -65,6 +66,9 @@ export class Blog implements OnInit {
   }
 
   private getArticles() {
+    this.request?.unsubscribe();
+    this.storeService.loader2Message$.next(['Recherche en cours']);
+
     const { title, categories } = this.articleSearchForm.getRawValue();
     const params: Record<string, string | number | string[]> = {
       'search[title]': title.trim(),
@@ -74,8 +78,9 @@ export class Blog implements OnInit {
       params['categories[]'] = categories;
     }
 
-    this.blogService
+    this.request = this.blogService
       .getArticles({ page: this.page(), itemsPerPage: this.itemsPerPage, ...params })
+      .pipe(finalize(() => this.storeService.loader2Message$.next([null])))
       .subscribe({
         next: (data: CollectionResponse<Article>) => {
           this.articles.set(data.member);
