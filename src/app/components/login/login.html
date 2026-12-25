@@ -48,6 +48,8 @@
       <input
         #password="ngModel"
         type="password"
+        autocomplete="off"
+        [type]="showPassword() ? 'text' : 'password'"
         class="input-mk"
         id="password"
         name="password"
@@ -61,6 +63,16 @@
           }
         </div>
       }
+    </div>
+    <div  class="mb-5">
+      <label class="mt-[-4px] inline-flex cursor-pointer items-center gap-2.5 text-sm text-slate-purple">
+        <input
+          type="checkbox"
+          class="checkbox-mk"
+          [checked]="showPassword()"
+          (change)="showPassword.set(!showPassword())" />
+        Afficher le mot de passe
+      </label>
     </div>
     @if (errMsg() !== null) {
       <div class="mb-5 rounded-2xl border border-red-600 bg-red-100 p-4 text-red-600">

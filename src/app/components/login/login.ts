@@ -18,6 +18,7 @@ export class Login {
   private readonly authService = inject(AuthService);
   private readonly storeService = inject(StoreService);
   private readonly router = inject(Router);
+  protected readonly showPassword = signal(false);
 
   submit() {
     this.errMsg.set(null);

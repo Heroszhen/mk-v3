@@ -35,6 +35,10 @@
   @apply cursor-pointer rounded-full border-2 border-accent px-5 py-2 text-accent transition hover:bg-accent hover:text-white;
 }
 
+@utility checkbox-mk {
+  @apply size-[18px] cursor-pointer rounded accent-accent outline-none focus:ring-4 focus:ring-accent/20;
+}
+
 @utility main-section {
   @apply min-h-[calc(100vh-200px)] bg-cream p-[10px] md:p-[40px];
 }
