@@ -36,7 +36,7 @@
 }
 
 @utility checkbox-mk {
-  @apply size-[18px] cursor-pointer rounded accent-accent outline-none focus:ring-4 focus:ring-accent/20;
+  @apply size-[18px] cursor-pointer rounded border-2 border-[#e2d8f7] accent-accent outline-none focus:ring-4 focus:ring-accent/20;
 }
 
 @utility main-section {

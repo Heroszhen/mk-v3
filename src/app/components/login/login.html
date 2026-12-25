@@ -47,7 +47,6 @@
       <label for="password">Mot de passe*</label>
       <input
         #password="ngModel"
-        type="password"
         autocomplete="off"
         [type]="showPassword() ? 'text' : 'password'"
         class="input-mk"
@@ -64,8 +63,9 @@
         </div>
       }
     </div>
-    <div  class="mb-5">
-      <label class="mt-[-4px] inline-flex cursor-pointer items-center gap-2.5 text-sm text-slate-purple">
+    <div class="mb-5">
+      <label
+        class="mt-[-4px] inline-flex cursor-pointer items-center gap-2.5 text-sm text-slate-purple">
         <input
           type="checkbox"
           class="checkbox-mk"

@@ -1,1 +1,87 @@
-<p>En construction</p>
+<section class="relative flex main-section w-full items-center justify-center">
+  <app-blob-banner
+    class="absolute top-0 left-0 z-0 h-full w-full"
+    [height]="null" />
+
+  <form
+    #logupForm="ngForm"
+    class="relative w-[440px] max-w-full rounded-4xl bg-white p-[40px]"
+    (ngSubmit)="submit()">
+    <h1 class="baloo text-[44px] text-accent">Inscription</h1>
+    <div class="mb-3 text-[25px] font-bold text-red-800">
+      L'inscription est fermée pour le moment.
+    </div>
+    <div class="mb-5">
+      <label for="email">Mail*</label>
+      <input
+        #username="ngModel"
+        type="email"
+        class="input-mk"
+        id="email"
+        name="email"
+        required
+        email
+        autocomplete="email"
+        [(ngModel)]="logupM.username" />
+      @if (username.invalid && (username.dirty || username.touched)) {
+        <div class="mt-1 text-red-600">
+          @if (username.errors?.['required']) {
+            Le champ est obligatoire
+          }
+          @if (username.errors?.['email']) {
+            Mail invalide
+          }
+        </div>
+      }
+    </div>
+    <div class="mb-5">
+      <label for="password">Mot de passe*</label>
+      <input
+        #password="ngModel"
+        autocomplete="off"
+        [type]="showPassword() ? 'text' : 'password'"
+        class="input-mk"
+        id="password"
+        name="password"
+        required
+        [(ngModel)]="logupM.password" />
+      @if (password.invalid && (password.dirty || password.touched)) {
+        <div class="mt-1 text-red-600">
+          @if (password.errors?.['required']) {
+            Le champ est obligatoire
+          }
+        </div>
+      }
+    </div>
+    <div class="mb-5">
+      <label
+        class="mt-[-4px] inline-flex cursor-pointer items-center gap-2.5 text-sm text-slate-purple">
+        <input
+          type="checkbox"
+          class="checkbox-mk"
+          [checked]="showPassword()"
+          (change)="showPassword.set(!showPassword())" />
+        Afficher le mot de passe
+      </label>
+    </div>
+    @if (errMsg() !== null) {
+      <div class="mb-5 rounded-2xl border border-red-600 bg-red-100 p-4 text-red-600">
+        {{ errMsg() }}
+      </div>
+    }
+    <button
+      type="submit"
+      class="w-full btn-mk"
+      [disabled]="logupForm.invalid">
+      Envoyer
+    </button>
+    <div class="mt-6 text-center">
+      <span class="mr-3 text-slate-purple">Déjà membre ?</span>
+      <a
+        class="font-bold text-accent"
+        [routerLink]="['/connexion']"
+        >Se connecter</a
+      >
+    </div>
+  </form>
+</section>
