@@ -8,9 +8,10 @@ import { Paginator } from '../../../shared/paginator/paginator';
 import { NgxPaginationModule } from 'ngx-pagination';
 import { ImagePlayer } from '../../../shared/image-player/image-player';
 import { Subscription } from 'rxjs';
+import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [NgxMasonryModule, Paginator, NgxPaginationModule, ImagePlayer],
+  imports: [NgxMasonryModule, Paginator, NgxPaginationModule, ImagePlayer, RouterLink],
   selector: 'app-photos',
   styleUrl: './photos.scss',
   templateUrl: './photos.html',

@@ -1,5 +1,5 @@
 <section class="filter-section bg-soft-pink">
-  <h1 class="mb-[20px] baloo text-[56px] font-bold text-accent">Photos</h1>
+  <h1 class="mb-[20px] text-center baloo text-[56px] font-bold text-accent">Photos</h1>
 </section>
 <section class="main-section">
   <div class="container mx-auto w-full">
@@ -21,9 +21,11 @@
                 alt=""
                 (click)="toggleBigImage([photo.photo.name])" />
               <div class="p-2">
-                <span class="rounded-2xl bg-white px-2 py-1 text-[13px]">{{
-                  photo.actress.name
-                }}</span>
+                <a
+                  class="inline-block rounded-2xl bg-white px-2 py-1 text-[13px]"
+                  [routerLink]="['/actrice', photo.actress.id]"
+                  >{{ photo.actress.name }}</a
+                >
               </div>
             </div>
           </div>
