@@ -11,6 +11,7 @@ import { guestGuard } from './guards/guest.guard';
 import { Actresses } from './components/actress/actresses/actresses';
 import { Actress } from './components/actress/actress/actress';
 import { Photos } from './components/actress/photos/photos';
+import { Funny } from './components/funny/funny';
 
 export const routes: Routes = [
   {
@@ -54,6 +55,10 @@ export const routes: Routes = [
   {
     path: 'photos',
     component: Photos,
+  },
+  {
+    path: 'drolerie',
+    component: Funny,
   },
   {
     path: '**',
