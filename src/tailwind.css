@@ -59,3 +59,11 @@
 @utility wrap-image-mk {
   @apply aspect-16/9 w-full overflow-hidden [&:hover>img]:absolute;
 }
+
+@utility modal-mk {
+  @apply fixed top-0 left-0 z-100 h-full w-full bg-ink/86 backdrop-blur-[6px];
+}
+
+@utility modal-close-mk {
+  @apply flex size-[48px] cursor-pointer items-center justify-center rounded-full bg-white text-[20px] font-bold text-accent;
+}

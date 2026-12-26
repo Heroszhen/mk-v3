@@ -7,8 +7,9 @@ import { NgxMasonryModule, NgxMasonryOptions } from 'ngx-masonry';
 import { Paginator } from '../../../shared/paginator/paginator';
 import { NgxPaginationModule } from 'ngx-pagination';
 import { ImagePlayer } from '../../../shared/image-player/image-player';
-import { Subscription } from 'rxjs';
+import { finalize, Subscription } from 'rxjs';
 import { RouterLink } from '@angular/router';
+import { StoreService } from '../../../services/store.service';
 
 @Component({
   imports: [NgxMasonryModule, Paginator, NgxPaginationModule, ImagePlayer, RouterLink],
@@ -29,6 +30,7 @@ export class Photos implements OnInit {
   };
   protected readonly bigImages = signal<string[]>([]);
   private request?: Subscription;
+  protected readonly storeService = inject(StoreService);
 
   ngOnInit() {
     this.getPhotos();
@@ -36,12 +38,14 @@ export class Photos implements OnInit {
 
   private getPhotos() {
     this.request?.unsubscribe();
+    this.storeService.loader2Message$.next(['Recherche en cours']);
 
     const params: Record<string, string | number | string[]> = {};
 
     this.photos.set([]);
     this.request = this.actressService
       .getActressPhotos({ page: this.page(), itemsPerPage: this.itemsPerPage, ...params })
+      .pipe(finalize(() => this.storeService.loader2Message$.next([null])))
       .subscribe({
         next: (data: CollectionResponse<ActressPhoto>) => {
           this.photos.set(data.member);
