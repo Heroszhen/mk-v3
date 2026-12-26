@@ -1,12 +1,20 @@
 <pagination-template
   #p="paginationApi"
-  [maxSize]="6"
+  [maxSize]="maxSize()"
   (pageChange)="pageChange.emit($event)">
   @if (p.pages.length > 1) {
     <div class="mt-10 flex flex-col items-center gap-4">
       <nav
         aria-label="Pagination"
         class="flex flex-wrap items-center justify-center gap-2 font-bold">
+        <button
+          type="button"
+          class="size-11 cursor-pointer rounded-full bg-white text-accent hover:bg-lavender disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-white"
+          aria-label="Page précédente"
+          [disabled]="p.isFirstPage()"
+          (click)="p.previous()">
+          <i class="bi bi-chevron-left"></i>
+        </button>
         @for (item of p.pages; track $index) {
           @if (item.label === '...') {
             <span
@@ -29,6 +37,14 @@
             </button>
           }
         }
+        <button
+          type="button"
+          class="size-11 cursor-pointer rounded-full bg-white text-accent hover:bg-lavender disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-white"
+          aria-label="Page suivante"
+          [disabled]="p.isLastPage()"
+          (click)="p.next()">
+          <i class="bi bi-chevron-right"></i>
+        </button>
       </nav>
 
       <label class="flex items-center gap-2.5 text-sm font-bold text-ink">
