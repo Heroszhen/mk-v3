@@ -17,7 +17,8 @@
                   [src]="video.photo.name" />
               }
               <span
-                class="absolute top-1/2 left-1/2 flex size-[40px] -translate-1/2 cursor-pointer items-center justify-center rounded-full bg-white opacity-40 transition duration-300 group-hover:scale-110 group-hover:opacity-100">
+                class="absolute top-1/2 left-1/2 flex size-[40px] -translate-1/2 cursor-pointer items-center justify-center rounded-full bg-white opacity-40 transition duration-300 group-hover:scale-110 group-hover:opacity-100"
+                (click)="getVideo(video.id)">
                 <i class="bi bi-play-fill ml-0.5 text-[20px] text-[#f99c55]"></i>
               </span>
             </div>
@@ -37,3 +38,18 @@
     <app-paginator (pageChange)="onPageChange($event)" />
   </div>
 </section>
+
+@if (openedModal() === true) {
+  <section class="modal-mk flex items-center justify-center p-2">
+    <button
+      type="button"
+      class="fixed top-5 right-5 z-100 modal-close-mk"
+      (click)="openedModal.set(false)">
+      X
+    </button>
+    @let funnyVideo = video();
+    @if (funnyVideo !== null) {
+      <app-video-player [video]="funnyVideo" />
+    }
+  </section>
+}

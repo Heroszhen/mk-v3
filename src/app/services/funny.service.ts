@@ -3,7 +3,7 @@ import { BaseService } from './base.service';
 import { Observable } from 'rxjs';
 import { CollectionResponse } from '../models/blog';
 import { Video } from '../models/funny';
-
+import { Video as VideoDetail } from '../models/actress';
 @Service()
 export class FunnyService extends BaseService {
   getVideos(
@@ -13,5 +13,12 @@ export class FunnyService extends BaseService {
       ...this.refreshHttpOptions(),
       params,
     });
+  }
+
+  getVideo(videoId: string): Observable<VideoDetail> {
+    return this.http.get<VideoDetail>(
+      this.baseUrl + `/funny/movies/${videoId}`,
+      this.refreshHttpOptions(),
+    );
   }
 }
