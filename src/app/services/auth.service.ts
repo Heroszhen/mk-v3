@@ -40,4 +40,10 @@ export class AuthService extends BaseService {
     const token = localStorage.getItem('token');
     return this.storeService.user$.getValue()[0] !== null || (!!token && token.trim() !== '');
   }
+
+  doGoogleLogin(credential: string): Observable<LoginResponse> {
+    return this.http.post<LoginResponse>(this.baseUrl + '/login/google', {
+      credential: credential,
+    });
+  }
 }
