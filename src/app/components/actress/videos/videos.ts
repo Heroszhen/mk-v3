@@ -1,4 +1,13 @@
-import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
+import {
+  afterNextRender,
+  Component,
+  DestroyRef,
+  HostListener,
+  inject,
+  Injector,
+  OnInit,
+  signal,
+} from '@angular/core';
 import { Actress, Category, Video, VideoFilter } from '../../../models/actress';
 import { ActressService } from '../../../services/actress.service';
 import { CollectionResponse, User, UserRole } from '../../../models/blog';
@@ -35,6 +44,7 @@ export class Videos implements OnInit {
   private readonly destroyRef = inject(DestroyRef);
   protected readonly isAdmin = signal<boolean>(false);
   private request?: Subscription;
+  private readonly injector = inject(Injector);
 
   ngOnInit() {
     const videoFilter: VideoFilter | null = this.storeService.videoFilter$.getValue()[0];
@@ -95,6 +105,13 @@ export class Videos implements OnInit {
         next: (data: CollectionResponse<Video>) => {
           this.videos.set(data.member);
           this.totalItems.set(data.totalItems);
+
+          afterNextRender(
+            () => {
+              this.storeService.scrollToHeight('videos');
+            },
+            { injector: this.injector },
+          );
         },
       });
   }
@@ -136,5 +153,10 @@ export class Videos implements OnInit {
 
   protected isSelected(id: string): boolean {
     return this.searchForm.controls.categories.value.includes(id);
+  }
+
+  @HostListener('window:scroll')
+  protected saveScroll() {
+    this.storeService.saveScrollTop('videos', window.scrollY);
   }
 }

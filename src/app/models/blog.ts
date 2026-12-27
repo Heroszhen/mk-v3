@@ -32,6 +32,7 @@ export interface Category {
 
 export interface SearchFilter {
   page: number;
+  scrollTop?: number;
 }
 
 export interface ArticleFilter extends SearchFilter {
