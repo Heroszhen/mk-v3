@@ -8,6 +8,8 @@ import { NgxMasonryModule, NgxMasonryOptions } from 'ngx-masonry';
 import { ImagePlayer } from '../../../shared/image-player/image-player';
 import { SafePipe } from '../../../pipes/safe.pipe';
 import { VideoCard } from '../../../shared/video-card/video-card';
+import { StoreService } from '../../../services/store.service';
+import { finalize } from 'rxjs';
 
 @Component({
   imports: [BlobBanner, RouterLink, NgxMasonryModule, ImagePlayer, SafePipe, VideoCard],
@@ -26,16 +28,21 @@ export class Actress implements OnInit {
     initLayout: true,
   };
   protected readonly bigImages = signal<string[]>([]);
+  private readonly storeService = inject(StoreService);
 
   ngOnInit() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
     const id = this.route.snapshot.paramMap.get('id');
     if (id) {
-      this.actressService.getActress(id).subscribe({
-        next: (data: ActressDetail) => {
-          this.actress.set(data);
-        },
-      });
+      this.storeService.loaderMessage$.next(['Chargement en cours']);
+      this.actressService
+        .getActress(id)
+        .pipe(finalize(() => this.storeService.loaderMessage$.next([null])))
+        .subscribe({
+          next: (data: ActressDetail) => {
+            this.actress.set(data);
+          },
+        });
     }
   }
 

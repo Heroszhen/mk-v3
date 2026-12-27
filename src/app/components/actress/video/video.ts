@@ -13,6 +13,8 @@ import { Video as ActressVideo } from '../../../models/actress';
 import { DatePipe } from '@angular/common';
 import { environment } from '../../../../environments/environment';
 import { VideoPlayer } from '../../../shared/video-player/video-player';
+import { StoreService } from '../../../services/store.service';
+import { finalize } from 'rxjs';
 
 @Component({
   imports: [RouterLink, DatePipe, VideoPlayer],
@@ -28,16 +30,21 @@ export class Video implements OnInit, AfterViewInit {
   private readonly videoContainer = viewChild<ElementRef<HTMLDivElement>>('video_container');
   protected readonly videoContainerWidth = signal<number | null>(null);
   protected readonly videoTypeExterne = 'extern';
+  private readonly storeService = inject(StoreService);
 
   ngOnInit() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
     const id = this.route.snapshot.paramMap.get('id');
     if (id) {
-      this.actressService.getVideo(id).subscribe({
-        next: (data: ActressVideo) => {
-          this.video.set(data);
-        },
-      });
+      this.storeService.loaderMessage$.next(['Chargement en cours']);
+      this.actressService
+        .getVideo(id)
+        .pipe(finalize(() => this.storeService.loaderMessage$.next([null])))
+        .subscribe({
+          next: (data: ActressVideo) => {
+            this.video.set(data);
+          },
+        });
     }
   }
 

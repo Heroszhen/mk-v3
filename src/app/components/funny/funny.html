@@ -49,7 +49,10 @@
     </button>
     @let funnyVideo = video();
     @if (funnyVideo !== null) {
-      <app-video-player [video]="funnyVideo" />
+      <app-video-player
+        class="block w-full"
+        [video]="funnyVideo"
+        [maxWidth]="videoContainerWidth()" />
     }
   </section>
 }

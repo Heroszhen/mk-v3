@@ -25,6 +25,7 @@ export class Funny implements OnInit {
   protected readonly storeService = inject(StoreService);
   protected readonly video = signal<VideoDetail | null>(null);
   protected readonly openedModal = signal<boolean>(false);
+  protected readonly videoContainerWidth = signal<number>(window.innerWidth - 20);
 
   ngOnInit() {
     this.getVideos();
@@ -32,6 +33,7 @@ export class Funny implements OnInit {
 
   private getVideos() {
     this.request?.unsubscribe();
+    this.storeService.loader2Message$.next(['Recherche en cours']);
 
     const params: Record<string, string | number | string[]> = {};
 
