@@ -10,7 +10,7 @@
     "test": "ng test",
     "format": "prettier --write \"src/**/*.{ts,html,scss,css}\"",
     "lint": "ng lint",
-    "clean:code": "npm run format && npm run lint",
+    "clean:code": "npm run format && npm run lint --fix",
     "lint:fix": "ng lint --fix"
   },
   "private": true,

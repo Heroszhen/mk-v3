@@ -1,4 +1,14 @@
-import { Component, DestroyRef, effect, inject, OnInit, signal } from '@angular/core';
+import {
+  afterNextRender,
+  Component,
+  DestroyRef,
+  effect,
+  HostListener,
+  inject,
+  Injector,
+  OnInit,
+  signal,
+} from '@angular/core';
 import { Article, ArticleFilter, Category, CollectionResponse } from '../../../models/blog';
 import { BlogService } from '../../../services/blog.service';
 import { Paginator } from '../../../shared/paginator/paginator';
@@ -30,6 +40,7 @@ export class Blog implements OnInit {
   protected readonly destroyRef = inject(DestroyRef);
   protected readonly storeService = inject(StoreService);
   private request?: Subscription;
+  private readonly injector = inject(Injector);
 
   constructor() {
     effect(() => {
@@ -85,6 +96,13 @@ export class Blog implements OnInit {
         next: (data: CollectionResponse<Article>) => {
           this.articles.set(data.member);
           this.totalItems.set(data.totalItems);
+
+          afterNextRender(
+            () => {
+              this.storeService.scrollToHeight('blog');
+            },
+            { injector: this.injector },
+          );
         },
       });
   }
@@ -115,5 +133,10 @@ export class Blog implements OnInit {
 
   protected isSelected(id: string): boolean {
     return this.articleSearchForm.controls.categories.value.includes(id);
+  }
+
+  @HostListener('window:scroll')
+  protected saveScroll() {
+    this.storeService.saveScrollTop('blog', window.scrollY);
   }
 }
