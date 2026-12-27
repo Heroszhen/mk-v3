@@ -23,8 +23,12 @@ export class Paginator {
   private computeMaxSize(): number {
     const width = window.innerWidth;
 
-    if (width < 450) return 4;
-    if (450 <= width && width < 600) return 6;
+    if (width < 450) {
+      return 4;
+    }
+    if (450 <= width && width < 600) {
+      return 6;
+    }
 
     return 8;
   }

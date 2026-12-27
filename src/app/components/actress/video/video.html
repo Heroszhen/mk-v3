@@ -1,8 +1,8 @@
 @let data = video();
 <section class="filter-section">
   <div
-    class="container mx-auto min-h-[200px] text-center"
-    #video_container>
+    #video_container
+    class="container mx-auto min-h-[200px] text-center">
     @if (data !== null && videoContainerWidth() !== null) {
       @if (data.videoType === videoTypeExterne) {
         <img
@@ -30,17 +30,17 @@
         <div class="flex w-full flex-wrap">
           <div class="mb-3 w-full md:mb-0 md:w-1/2">
             <a
-              [routerLink]="['/actrice', data.actress.id]"
-              class="inline-flex cursor-pointer items-center rounded-4xl bg-white px-2 py-2">
+              class="inline-flex cursor-pointer items-center rounded-4xl bg-white px-2 py-2"
+              [routerLink]="['/actrice', data.actress.id]">
               <div class="mr-3 h-[36px] w-[36px] rounded-full bg-blush"></div>
               <span class="font-bold">{{ data.actress.name }}</span>
             </a>
           </div>
           <div class="w-full md:w-1/2 md:text-right">
             <a
-              [href]="data.website"
               target="_blank"
-              class="inline-flex btn-mk bg-[#f99c55]">
+              class="inline-flex btn-mk bg-[#f99c55]"
+              [href]="data.website">
               Voir la source
               <i class="bi bi-arrow-up-right ml-1"></i>
             </a>

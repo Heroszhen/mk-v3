@@ -44,8 +44,12 @@ export class VideoPlayer {
   @HostListener('window:message', ['$event'])
   onMessage(event: MessageEvent): void {
     const iframe = this.iframeRef()?.nativeElement;
-    if (!iframe || event.origin !== environment.frontServiceUrl) return;
-    if (event.source !== iframe.contentWindow) return;
+    if (!iframe || event.origin !== environment.frontServiceUrl) {
+      return;
+    }
+    if (event.source !== iframe.contentWindow) {
+      return;
+    }
 
     if (event.data?.type === 'PLAYER_LOADED') {
       this.loaded.set(true);

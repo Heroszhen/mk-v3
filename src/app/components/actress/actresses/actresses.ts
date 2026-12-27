@@ -1,4 +1,13 @@
-import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
+import {
+  afterNextRender,
+  Component,
+  DestroyRef,
+  HostListener,
+  inject,
+  Injector,
+  OnInit,
+  signal,
+} from '@angular/core';
 import { Actress, ActressFilter } from '../../../models/actress';
 import { ActressService } from '../../../services/actress.service';
 import { environment } from '../../../../environments/environment';
@@ -42,6 +51,7 @@ export class Actresses implements OnInit {
   protected readonly countries = signal<string[]>([]);
   private readonly destroyRef = inject(DestroyRef);
   private readonly storeService = inject(StoreService);
+  private readonly injector = inject(Injector);
 
   ngOnInit(): void {
     const searchFilter: ActressFilter | null = this.storeService.actressFilter$.getValue()[0];
@@ -93,6 +103,13 @@ export class Actresses implements OnInit {
         next: (data: CollectionResponse<Actress>) => {
           this.actresses.set(data.member);
           this.totalItems.set(data.totalItems);
+
+          afterNextRender(
+            () => {
+              this.storeService.scrollToHeight('actresses');
+            },
+            { injector: this.injector },
+          );
         },
       });
   }
@@ -112,5 +129,10 @@ export class Actresses implements OnInit {
           this.countries.set(data);
         },
       });
+  }
+
+  @HostListener('window:scroll')
+  protected saveScroll() {
+    this.storeService.saveScrollTop('actresses', window.scrollY);
   }
 }

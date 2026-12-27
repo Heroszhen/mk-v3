@@ -39,11 +39,11 @@
       <input
         #password="ngModel"
         autocomplete="off"
-        [type]="showPassword() ? 'text' : 'password'"
         class="input-mk"
         id="password"
         name="password"
         required
+        [type]="showPassword() ? 'text' : 'password'"
         [(ngModel)]="logupM.password" />
       @if (password.invalid && (password.dirty || password.touched)) {
         <div class="mt-1 text-red-600">
