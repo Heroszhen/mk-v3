@@ -6,9 +6,10 @@ import { Loader } from './shared/loader/loader';
 import { StoreService } from './services/store.service';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { Loader2 } from './shared/loader2/loader2';
+import { Dancer } from './shared/dancer/dancer';
 
 @Component({
-  imports: [RouterOutlet, Nav, Footer, Loader, Loader2],
+  imports: [RouterOutlet, Nav, Footer, Loader, Loader2, Dancer],
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',
