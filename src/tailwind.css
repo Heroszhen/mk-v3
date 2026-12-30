@@ -57,7 +57,7 @@
 }
 
 @utility wrap-image-mk {
-  @apply aspect-16/9 w-full overflow-hidden [&:hover>img]:absolute;
+  @apply h-auto w-full overflow-hidden lg:aspect-16/9 lg:[&:hover>img]:absolute;
 }
 
 @utility modal-mk {
