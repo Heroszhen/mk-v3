@@ -9,6 +9,7 @@ import { Loader2 } from './shared/loader2/loader2';
 import { Dancer } from './shared/dancer/dancer';
 import { SwUpdate, VersionReadyEvent } from '@angular/service-worker';
 import { filter } from 'rxjs';
+import { Location } from '@angular/common';
 
 export interface BeforeInstallPromptEvent extends Event {
   prompt(): Promise<void>;
@@ -40,6 +41,7 @@ export class App {
   });
 
   private readonly swUpdate = inject(SwUpdate);
+  private readonly location = inject(Location);
 
   constructor() {
     if (this.swUpdate.isEnabled) {
@@ -54,5 +56,9 @@ export class App {
           }
         });
     }
+  }
+
+  protected goBack(): void {
+    this.location.back();
   }
 }

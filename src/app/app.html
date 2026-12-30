@@ -1,7 +1,9 @@
 <app-nav />
 <main>
   <router-outlet />
-  <app-dancer />
+  <app-dancer
+    class="cursor-pointer"
+    (click)="goBack()" />
 </main>
 <app-footer />
 
