@@ -41,6 +41,7 @@ export class Blog implements OnInit {
   protected readonly storeService = inject(StoreService);
   private request?: Subscription;
   private readonly injector = inject(Injector);
+  private canSaveScrollTop: boolean = false;
 
   constructor() {
     effect(() => {
@@ -100,6 +101,7 @@ export class Blog implements OnInit {
           afterNextRender(
             () => {
               this.storeService.scrollToHeight('blog');
+              this.canSaveScrollTop = true;
             },
             { injector: this.injector },
           );
@@ -137,6 +139,8 @@ export class Blog implements OnInit {
 
   @HostListener('window:scroll')
   protected saveScroll() {
-    this.storeService.saveScrollTop('blog', window.scrollY);
+    if (this.canSaveScrollTop) {
+      this.storeService.saveScrollTop('blog', window.scrollY);
+    }
   }
 }

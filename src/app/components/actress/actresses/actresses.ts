@@ -52,6 +52,7 @@ export class Actresses implements OnInit {
   private readonly destroyRef = inject(DestroyRef);
   private readonly storeService = inject(StoreService);
   private readonly injector = inject(Injector);
+  private canSaveScrollTop: boolean = false;
 
   ngOnInit(): void {
     const searchFilter: ActressFilter | null = this.storeService.actressFilter$.getValue()[0];
@@ -107,6 +108,7 @@ export class Actresses implements OnInit {
           afterNextRender(
             () => {
               this.storeService.scrollToHeight('actresses');
+              this.canSaveScrollTop = true;
             },
             { injector: this.injector },
           );
@@ -133,6 +135,8 @@ export class Actresses implements OnInit {
 
   @HostListener('window:scroll')
   protected saveScroll() {
-    this.storeService.saveScrollTop('actresses', window.scrollY);
+    if (this.canSaveScrollTop) {
+      this.storeService.saveScrollTop('actresses', window.scrollY);
+    }
   }
 }

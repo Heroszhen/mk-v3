@@ -45,6 +45,7 @@ export class Videos implements OnInit {
   protected readonly isAdmin = signal<boolean>(false);
   private request?: Subscription;
   private readonly injector = inject(Injector);
+  private canSaveScrollTop: boolean = false;
 
   ngOnInit() {
     const videoFilter: VideoFilter | null = this.storeService.videoFilter$.getValue()[0];
@@ -109,6 +110,7 @@ export class Videos implements OnInit {
           afterNextRender(
             () => {
               this.storeService.scrollToHeight('videos');
+              this.canSaveScrollTop = true;
             },
             { injector: this.injector },
           );
@@ -157,6 +159,8 @@ export class Videos implements OnInit {
 
   @HostListener('window:scroll')
   protected saveScroll() {
-    this.storeService.saveScrollTop('videos', window.scrollY);
+    if (this.canSaveScrollTop) {
+      this.storeService.saveScrollTop('videos', window.scrollY);
+    }
   }
 }
