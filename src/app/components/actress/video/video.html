@@ -6,6 +6,7 @@
     @if (data !== null && videoContainerWidth() !== null) {
       @if (data.videoType === videoTypeExterne) {
         <img
+          class="mx-auto max-w-[500px]"
           alt=""
           [src]="s3EndPoint + data.photo.name" />
       } @else {

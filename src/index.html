@@ -30,10 +30,85 @@
     <meta
       name="theme-color"
       content="#5b3be8" />
+
+    <style>
+      @keyframes mk-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @keyframes mk-pulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.06);
+        }
+      }
+    </style>
   </head>
 
   <body>
-    <app-root></app-root>
+    <app-root>
+      <div
+        style="
+          position: fixed;
+          inset: 0;
+          overflow: hidden;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 28px;
+          background: #fff;
+          font-family: Nunito, system-ui, sans-serif;
+        ">
+        <svg
+          width="100%"
+          height="100%"
+          viewBox="0 0 1280 980"
+          preserveAspectRatio="xMidYMid slice"
+          aria-hidden="true"
+          style="position: absolute; inset: 0">
+          <path
+            d="M-60 120 C 60 30 170 120 140 200 C 240 190 270 310 170 340 C 140 430 20 410 10 320 C -80 310 -110 190 -60 120 Z"
+            fill="#C9B2F8"></path>
+          <path
+            d="M1060 700 C 1160 650 1260 720 1230 800 C 1330 810 1340 930 1240 950 C 1210 1040 1100 1020 1110 940 C 1010 940 990 820 1070 790 C 1030 750 1030 720 1060 700 Z"
+            fill="#E6DEFF"></path>
+        </svg>
+        <div
+          style="
+            position: relative;
+            font-family: 'Baloo 2', sans-serif;
+            font-size: 120px;
+            font-weight: 800;
+            line-height: 1;
+            color: #5b3be8;
+            animation: mk-pulse 1.6s ease-in-out infinite;
+          ">
+          MK
+        </div>
+        <span
+          aria-hidden="true"
+          style="
+            position: relative;
+            width: 44px;
+            height: 44px;
+            box-sizing: border-box;
+            border-radius: 50%;
+            border: 4px solid #c9b2f8;
+            border-top-color: #5b3be8;
+            animation: mk-spin 0.9s linear infinite;
+          "></span>
+        <p
+          role="status"
+          style="position: relative; margin: 0; font-weight: 700; color: #5e5670">
+          Chargement…
+        </p>
+      </div>
+    </app-root>
 
     <!-- google auth -->
     <script
