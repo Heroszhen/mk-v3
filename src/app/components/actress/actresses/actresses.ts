@@ -52,7 +52,7 @@ export class Actresses implements OnInit {
   private readonly destroyRef = inject(DestroyRef);
   private readonly storeService = inject(StoreService);
   private readonly injector = inject(Injector);
-  private canSaveScrollTop: boolean = false;
+  private canSaveScrollTop = false;
 
   ngOnInit(): void {
     const searchFilter: ActressFilter | null = this.storeService.actressFilter$.getValue()[0];

@@ -45,7 +45,7 @@ export class Videos implements OnInit {
   protected readonly isAdmin = signal<boolean>(false);
   private request?: Subscription;
   private readonly injector = inject(Injector);
-  private canSaveScrollTop: boolean = false;
+  private canSaveScrollTop = false;
 
   ngOnInit() {
     const videoFilter: VideoFilter | null = this.storeService.videoFilter$.getValue()[0];

@@ -41,7 +41,7 @@ export class Blog implements OnInit {
   protected readonly storeService = inject(StoreService);
   private request?: Subscription;
   private readonly injector = inject(Injector);
-  private canSaveScrollTop: boolean = false;
+  private canSaveScrollTop = false;
 
   constructor() {
     effect(() => {
