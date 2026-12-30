@@ -18,9 +18,9 @@ export class Footer {
 
   @HostListener('window:beforeinstallprompt', ['$event'])
   protected onBeforeInstallPrompt(event: Event): void {
-    event.preventDefault(); 
+    event.preventDefault();
     this.installEvent = event as BeforeInstallPromptEvent;
-    this.canInstall.set(true);console.log("olll")
+    this.canInstall.set(true);
   }
 
   @HostListener('window:appinstalled')
@@ -29,7 +29,7 @@ export class Footer {
     this.canInstall.set(false);
   }
 
-  protected async install(): Promise<void> {console.log(this.installEvent)
+  protected async install(): Promise<void> {
     if (!this.installEvent) {
       return;
     }
