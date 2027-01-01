@@ -31,24 +31,46 @@ export class Video implements OnInit, AfterViewInit {
   protected readonly videoContainerWidth = signal<number | null>(null);
   protected readonly videoTypeExterne = 'extern';
   private readonly storeService = inject(StoreService);
+  private id?: string;
 
   ngOnInit() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
     const id = this.route.snapshot.paramMap.get('id');
-    if (id) {
-      this.storeService.loaderMessage$.next(['Chargement en cours']);
-      this.actressService
-        .getVideo(id)
-        .pipe(finalize(() => this.storeService.loaderMessage$.next([null])))
-        .subscribe({
-          next: (data: ActressVideo) => {
-            this.video.set(data);
-          },
-        });
+    if (id !== null) {
+      this.id = id;
+      this.getVideo();
     }
+  }
+
+  getVideo() {
+    if (!this.id) {
+      return;
+    }
+
+    this.video.set(null);
+    this.storeService.loaderMessage$.next(['Chargement en cours']);
+
+    this.actressService
+      .getVideo(this.id)
+      .pipe(finalize(() => this.storeService.loaderMessage$.next([null])))
+      .subscribe({
+        next: (data: ActressVideo) => {
+          this.video.set(data);
+        },
+      });
   }
 
   ngAfterViewInit(): void {
     this.videoContainerWidth.set(this.videoContainer()?.nativeElement.clientWidth ?? null);
+  }
+
+  protected async copyUrl(): Promise<void> {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      this.storeService.loader2Message$.next(['URL copiée']);
+      setTimeout(() => this.storeService.loader2Message$.next([null]), 1000);
+    } catch {
+      // refused
+    }
   }
 }
