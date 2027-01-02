@@ -2,7 +2,15 @@ import { inject, Service } from '@angular/core';
 import { BaseService } from './base.service';
 import { Observable } from 'rxjs';
 import { CollectionResponse } from '../models/blog';
-import { Actress, ActressDetail, ActressPhoto, Category, Video } from '../models/actress';
+import {
+  Actress,
+  ActressDetail,
+  ActressPhoto,
+  Category,
+  CreatedVideoComment,
+  Video,
+  VideoComment,
+} from '../models/actress';
 import { StoreService } from './store.service';
 
 @Service()
@@ -70,5 +78,13 @@ export class ActressService extends BaseService {
       ...this.refreshHttpOptions(),
       params,
     });
+  }
+
+  sendVideoComment(data: CreatedVideoComment): Observable<VideoComment> {
+    return this.http.post<VideoComment>(
+      this.baseUrl + '/video_comments',
+      data,
+      this.refreshHttpOptions(),
+    );
   }
 }

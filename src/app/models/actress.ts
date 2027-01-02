@@ -1,5 +1,9 @@
 import { SearchFilter } from './blog';
 
+export interface ApiPlatform {
+  '@id': string;
+  '@type': string;
+}
 export interface Photo {
   id: string;
   name: string;
@@ -28,7 +32,7 @@ export interface ActressPhoto {
   photo: Photo;
 }
 
-export interface Video {
+export interface Video extends ApiPlatform {
   id: string;
   title: string;
   actress: Actress;
@@ -55,4 +59,18 @@ export interface ActressFilter extends SearchFilter {
   name: string;
   country: string;
   sort: string;
+}
+
+export interface CreatedVideoComment {
+  name: string | null;
+  message: string;
+  video: string;
+  user: string | null;
+}
+
+export interface VideoComment {
+  id: string;
+  name?: string;
+  message: string;
+  user: string | null;
 }
